@@ -1,0 +1,6 @@
+{
+  "name": "Tejas Mulekar — Personal Profile",
+  "description": "A clean, editorial one-page personal website showcasing name, about biography, job profile, experience, and contact details with live inline editing.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
