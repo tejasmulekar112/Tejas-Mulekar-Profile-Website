@@ -1,6 +1,5 @@
 interface HeaderProps {
   name: string;
-  onEditClick: () => void;
 }
 
 const NAV_ITEMS = [
@@ -10,13 +9,13 @@ const NAV_ITEMS = [
   { label: 'Contact', href: '#contact' }
 ];
 
-export function Header({ name, onEditClick }: HeaderProps) {
+export function Header({ name }: HeaderProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-[#E4E6EB] bg-[#FAFAFA]/92 backdrop-blur-md">
       <div className="mx-auto flex h-16 max-w-[1200px] items-center justify-between gap-8 px-5 sm:px-8">
         <a
           href="#top"
-          className="font-display text-lg font-semibold tracking-tight text-[#111318] whitespace-nowrap shrink-0 truncate max-w-[200px] sm:max-w-none"
+          className="font-display text-lg font-semibold tracking-tight text-[#111318] whitespace-nowrap shrink-0 truncate max-w-[220px] sm:max-w-none"
         >
           {name}
         </a>
@@ -36,13 +35,12 @@ export function Header({ name, onEditClick }: HeaderProps) {
           ))}
         </nav>
 
-        <button
-          type="button"
-          onClick={onEditClick}
-          className="rounded-lg bg-[#111318] px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#1D4ED8] whitespace-nowrap shrink-0 cursor-pointer"
+        <a
+          href="#contact"
+          className="rounded-lg bg-[#111318] px-4 py-2 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#1D4ED8] whitespace-nowrap shrink-0"
         >
-          Edit Profile
-        </button>
+          Get in Touch
+        </a>
       </div>
     </header>
   );

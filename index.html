@@ -1140,179 +1140,6 @@
         gap: 1.5rem;
       }
 
-      /* Editor Drawer */
-      .drawer-backdrop {
-        position: fixed;
-        inset: 0;
-        z-index: 50;
-        display: none;
-        justify-content: flex-end;
-      }
-
-      .drawer-backdrop.open {
-        display: flex;
-      }
-
-      .drawer-overlay {
-        position: fixed;
-        inset: 0;
-        background: rgba(17, 19, 24, 0.4);
-        backdrop-filter: blur(2px);
-      }
-
-      .drawer-panel {
-        position: relative;
-        z-index: 1;
-        width: 100%;
-        max-width: 36rem;
-        height: 100%;
-        background: var(--bg);
-        box-shadow: -8px 0 32px rgba(17, 19, 24, 0.16);
-        display: flex;
-        flex-direction: column;
-      }
-
-      .drawer-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        border-bottom: 1px solid var(--border);
-        background: var(--surface);
-        padding: 1rem 1.5rem;
-      }
-
-      .drawer-title {
-        margin: 0;
-        font-family: var(--font-display);
-        font-size: 1.125rem;
-        font-weight: 600;
-        color: var(--ink);
-      }
-
-      .drawer-sub {
-        margin: 0.15rem 0 0;
-        font-size: 0.75rem;
-        color: var(--ink-muted);
-      }
-
-      .drawer-close {
-        width: 2.5rem;
-        height: 2.5rem;
-        border: none;
-        border-radius: 0.5rem;
-        background: transparent;
-        color: var(--ink-secondary);
-        font-size: 1.25rem;
-        cursor: pointer;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-      }
-
-      .drawer-close:hover {
-        background: var(--surface-muted);
-        color: var(--ink);
-      }
-
-      .drawer-tabs {
-        border-bottom: 1px solid var(--border);
-        background: var(--surface);
-        padding: 0.625rem 1.5rem;
-      }
-
-      .drawer-tabs-inner {
-        display: flex;
-        gap: 0.25rem;
-        background: var(--surface-muted);
-        border-radius: 0.5rem;
-        padding: 0.25rem;
-      }
-
-      .drawer-tab {
-        flex: 1;
-        border: none;
-        border-radius: 0.375rem;
-        background: transparent;
-        padding: 0.4rem 0.5rem;
-        font-size: 0.75rem;
-        font-weight: 500;
-        color: var(--ink-muted);
-        white-space: nowrap;
-        cursor: pointer;
-      }
-
-      .drawer-tab.active {
-        background: var(--surface);
-        color: var(--ink);
-        box-shadow: 0 1px 2px rgba(17, 19, 24, 0.08);
-      }
-
-      .drawer-body {
-        flex: 1;
-        overflow-y: auto;
-        padding: 1.5rem;
-        display: flex;
-        flex-direction: column;
-        gap: 1.25rem;
-      }
-
-      .drawer-foot {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        gap: 1rem;
-        border-top: 1px solid var(--border);
-        background: var(--surface);
-        padding: 1rem 1.5rem;
-      }
-
-      .drawer-item-block {
-        border-top: 1px solid var(--border);
-        padding-top: 1rem;
-        display: flex;
-        flex-direction: column;
-        gap: 0.75rem;
-      }
-
-      .drawer-item-head {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-      }
-
-      .drawer-remove {
-        border: none;
-        background: none;
-        padding: 0;
-        font-size: 0.75rem;
-        color: var(--ink-muted);
-        cursor: pointer;
-      }
-
-      .drawer-remove:hover {
-        color: var(--danger);
-      }
-
-      .drawer-add {
-        border: none;
-        background: none;
-        padding: 0;
-        font-size: 0.75rem;
-        font-weight: 500;
-        color: var(--accent);
-        cursor: pointer;
-      }
-
-      .drawer-add:hover {
-        text-decoration: underline;
-      }
-
-      .drawer-panel .field-input,
-      .drawer-panel .field-textarea,
-      .drawer-panel .field-select {
-        background: var(--surface);
-      }
-
       .empty-state {
         margin-top: 3rem;
         border-top: 1px solid var(--border);
@@ -1333,8 +1160,7 @@
 
       @media print {
         .site-header,
-        .no-print,
-        .drawer-backdrop {
+        .no-print {
           display: none !important;
         }
         body {
@@ -1360,7 +1186,7 @@
             <a href="#experience">Experience</a>
             <a href="#contact">Contact</a>
           </nav>
-          <button type="button" class="btn btn-dark" id="open-editor-btn">Edit Profile</button>
+          <a href="#contact" class="btn btn-dark">Get in Touch</a>
         </div>
       </header>
 
@@ -1575,44 +1401,10 @@
         <div class="container footer-inner">
           <p id="footer-copy"></p>
           <div class="footer-links no-print">
-            <button type="button" class="btn-quiet" id="footer-edit-btn">Edit Profile</button>
             <a href="#top" class="btn-quiet">Back to Top</a>
           </div>
         </div>
       </footer>
-    </div>
-
-    <!-- Edit Profile Drawer -->
-    <div class="drawer-backdrop no-print" id="editor-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
-      <div class="drawer-overlay" id="drawer-overlay"></div>
-      <form class="drawer-panel" id="editor-form">
-        <div class="drawer-head">
-          <div>
-            <h2 class="drawer-title" id="drawer-title">Edit Profile</h2>
-            <p class="drawer-sub">Changes save in your browser and update the page immediately.</p>
-          </div>
-          <button type="button" class="drawer-close" id="close-editor-btn" aria-label="Close editor">×</button>
-        </div>
-
-        <div class="drawer-tabs">
-          <div class="drawer-tabs-inner" id="drawer-tabs">
-            <button type="button" class="drawer-tab active" data-tab="identity">Identity</button>
-            <button type="button" class="drawer-tab" data-tab="about">About</button>
-            <button type="button" class="drawer-tab" data-tab="capabilities">Job Profile</button>
-            <button type="button" class="drawer-tab" data-tab="experience">Experience</button>
-          </div>
-        </div>
-
-        <div class="drawer-body" id="drawer-body"></div>
-
-        <div class="drawer-foot">
-          <button type="button" class="btn-quiet" id="reset-defaults-btn" style="font-size: 0.75rem;">Reset Defaults</button>
-          <div style="display: flex; gap: 0.75rem;">
-            <button type="button" class="btn btn-outline" id="cancel-editor-btn">Cancel</button>
-            <button type="submit" class="btn btn-primary" style="padding: 0.55rem 1.25rem;">Save Changes</button>
-          </div>
-        </div>
-      </form>
     </div>
 
     <script>
@@ -2155,368 +1947,10 @@
             '© ' + new Date().getFullYear() + ' ' + p.name + ' · ' + p.jobTitle;
         }
 
-        // Editor Drawer
-        function makeField(labelText, value, onInput, type, rows) {
-          var wrap = el('div');
-          wrap.appendChild(el('label', 'field-label', labelText));
-          var ctrl;
-          if (type === 'textarea') {
-            ctrl = el('textarea', 'field-textarea');
-            ctrl.rows = rows || 3;
-          } else {
-            ctrl = el('input', 'field-input');
-            ctrl.type = type || 'text';
-          }
-          ctrl.value = value || '';
-          ctrl.oninput = function () {
-            onInput(ctrl.value);
-          };
-          wrap.appendChild(ctrl);
-          return wrap;
-        }
-
-        function makeSelect(labelText, value, options, onChange) {
-          var wrap = el('div');
-          wrap.appendChild(el('label', 'field-label', labelText));
-          var sel = el('select', 'field-select');
-          options.forEach(function (opt) {
-            var o = document.createElement('option');
-            o.value = opt;
-            o.textContent = opt;
-            if (opt === value) o.selected = true;
-            sel.appendChild(o);
-          });
-          sel.onchange = function () {
-            onChange(sel.value);
-          };
-          wrap.appendChild(sel);
-          return wrap;
-        }
-
-        function renderDrawer() {
-          var d = state.draft;
-          var body = document.getElementById('drawer-body');
-          body.innerHTML = '';
-
-          document.querySelectorAll('.drawer-tab').forEach(function (t) {
-            t.classList.toggle('active', t.getAttribute('data-tab') === state.drawerTab);
-          });
-
-          if (state.drawerTab === 'identity') {
-            body.appendChild(makeField('Full Name', d.name, function (v) { d.name = v; }));
-            body.appendChild(makeField('Job Profile / Title', d.jobTitle, function (v) { d.jobTitle = v; }));
-            body.appendChild(makeField('Hero Tagline', d.tagline, function (v) { d.tagline = v; }, 'textarea', 2));
-            body.appendChild(makeField('Professional Summary', d.summary, function (v) { d.summary = v; }, 'textarea', 3));
-
-            var g1 = el('div', 'form-row-2');
-            g1.appendChild(makeField('Location', d.location, function (v) { d.location = v; }));
-            g1.appendChild(makeField('Academic Standing', d.academicStanding, function (v) { d.academicStanding = v; }));
-            g1.appendChild(makeField('Primary Focus', d.currentFocus, function (v) { d.currentFocus = v; }));
-            g1.appendChild(makeField('Seeking', d.availability, function (v) { d.availability = v; }));
-            body.appendChild(g1);
-
-            var cWrap = el('div', 'drawer-item-block');
-            cWrap.appendChild(el('p', 'field-label', 'Contact Details'));
-            var g2 = el('div', 'form-row-2');
-            g2.appendChild(makeField('Email Address', d.email, function (v) { d.email = v; }, 'email'));
-            g2.appendChild(makeField('Phone Number', d.phone, function (v) { d.phone = v; }, 'tel'));
-            g2.appendChild(makeField('LinkedIn URL', d.linkedinUrl, function (v) { d.linkedinUrl = v; }, 'url'));
-            g2.appendChild(makeField('GitHub URL', d.githubUrl, function (v) { d.githubUrl = v; }, 'url'));
-            cWrap.appendChild(g2);
-            cWrap.appendChild(makeField('Languages', d.languages, function (v) { d.languages = v; }));
-            body.appendChild(cWrap);
-          }
-
-          if (state.drawerTab === 'about') {
-            body.appendChild(makeField('About Section Heading', d.aboutHeading, function (v) { d.aboutHeading = v; }));
-            body.appendChild(makeField('Guiding Statement', d.aboutQuote, function (v) { d.aboutQuote = v; }, 'textarea', 3));
-
-            var pHead = el('div', 'drawer-item-head');
-            pHead.appendChild(el('span', 'field-label', 'Biography Paragraphs'));
-            var addP = el('button', 'drawer-add', '+ Add Paragraph');
-            addP.type = 'button';
-            addP.onclick = function () {
-              d.aboutParagraphs.push('');
-              renderDrawer();
-            };
-            pHead.appendChild(addP);
-            body.appendChild(pHead);
-
-            d.aboutParagraphs.forEach(function (para, i) {
-              var box = el('div');
-              var rowH = el('div', 'drawer-item-head');
-              rowH.appendChild(el('span', 'field-label', 'Paragraph ' + (i + 1)));
-              if (d.aboutParagraphs.length > 1) {
-                var rm = el('button', 'drawer-remove', 'Remove');
-                rm.type = 'button';
-                rm.onclick = function () {
-                  d.aboutParagraphs.splice(i, 1);
-                  renderDrawer();
-                };
-                rowH.appendChild(rm);
-              }
-              box.appendChild(rowH);
-              var ta = el('textarea', 'field-textarea');
-              ta.rows = 4;
-              ta.value = para;
-              ta.oninput = function () { d.aboutParagraphs[i] = ta.value; };
-              box.appendChild(ta);
-              body.appendChild(box);
-            });
-
-            var certBlock = el('div', 'drawer-item-block');
-            var cHead = el('div', 'drawer-item-head');
-            cHead.appendChild(el('span', 'field-label', 'Certifications'));
-            var addC = el('button', 'drawer-add', '+ Add Certification');
-            addC.type = 'button';
-            addC.onclick = function () {
-              d.certifications.push('');
-              renderDrawer();
-            };
-            cHead.appendChild(addC);
-            certBlock.appendChild(cHead);
-
-            d.certifications.forEach(function (cert, i) {
-              var r = el('div');
-              r.style.display = 'flex';
-              r.style.gap = '0.5rem';
-              var inp = el('input', 'field-input');
-              inp.type = 'text';
-              inp.value = cert;
-              inp.oninput = function () { d.certifications[i] = inp.value; };
-              r.appendChild(inp);
-              if (d.certifications.length > 1) {
-                var rm = el('button', 'drawer-remove', 'Remove');
-                rm.type = 'button';
-                rm.onclick = function () {
-                  d.certifications.splice(i, 1);
-                  renderDrawer();
-                };
-                r.appendChild(rm);
-              }
-              certBlock.appendChild(r);
-            });
-            body.appendChild(certBlock);
-          }
-
-          if (state.drawerTab === 'capabilities') {
-            var capTop = el('div', 'drawer-item-head');
-            capTop.appendChild(el('span', 'field-label', 'Technical Skills & Focus'));
-            var addCap = el('button', 'drawer-add', '+ Add Area');
-            addCap.type = 'button';
-            addCap.onclick = function () {
-              d.capabilities.push({
-                id: 'cap-' + Date.now(),
-                title: 'New Technical Area',
-                category: 'Embedded & IoT',
-                description: 'Describe your hands-on focus in this area.',
-                tools: 'Skill One · Skill Two'
-              });
-              renderDrawer();
-            };
-            capTop.appendChild(addCap);
-            body.appendChild(capTop);
-
-            d.capabilities.forEach(function (cap, i) {
-              var b = el('div', 'drawer-item-block');
-              var h = el('div', 'drawer-item-head');
-              h.appendChild(el('span', 'row-num', String(i + 1).padStart(2, '0')));
-              if (d.capabilities.length > 1) {
-                var rm = el('button', 'drawer-remove', 'Remove');
-                rm.type = 'button';
-                rm.onclick = function () {
-                  d.capabilities.splice(i, 1);
-                  renderDrawer();
-                };
-                h.appendChild(rm);
-              }
-              b.appendChild(h);
-              var row = el('div', 'form-row-2');
-              row.appendChild(makeField('Title', cap.title, function (v) { cap.title = v; }));
-              row.appendChild(makeSelect('Category', cap.category, CATEGORIES, function (v) { cap.category = v; }));
-              b.appendChild(row);
-              b.appendChild(makeField('Description', cap.description, function (v) { cap.description = v; }, 'textarea', 2));
-              b.appendChild(makeField('Tools & Skills (separated by ·)', cap.tools, function (v) { cap.tools = v; }));
-              body.appendChild(b);
-            });
-
-            var prTop = el('div', 'drawer-item-block');
-            var prH = el('div', 'drawer-item-head');
-            prH.appendChild(el('span', 'field-label', 'Selected Projects'));
-            var addPr = el('button', 'drawer-add', '+ Add Project');
-            addPr.type = 'button';
-            addPr.onclick = function () {
-              d.projects.push({
-                id: 'proj-' + Date.now(),
-                title: 'New Project',
-                domain: 'Embedded Systems & IoT',
-                summary: 'Brief overview of what you built.'
-              });
-              renderDrawer();
-            };
-            prH.appendChild(addPr);
-            prTop.appendChild(prH);
-            body.appendChild(prTop);
-
-            d.projects.forEach(function (proj, i) {
-              var b = el('div', 'drawer-item-block');
-              var h = el('div', 'drawer-item-head');
-              h.appendChild(el('span', 'row-num', 'Project ' + (i + 1)));
-              if (d.projects.length > 1) {
-                var rm = el('button', 'drawer-remove', 'Remove');
-                rm.type = 'button';
-                rm.onclick = function () {
-                  d.projects.splice(i, 1);
-                  renderDrawer();
-                };
-                h.appendChild(rm);
-              }
-              b.appendChild(h);
-              b.appendChild(makeField('Title', proj.title, function (v) { proj.title = v; }));
-              b.appendChild(makeField('Domain', proj.domain, function (v) { proj.domain = v; }));
-              b.appendChild(makeField('Summary', proj.summary, function (v) { proj.summary = v; }, 'textarea', 2));
-              body.appendChild(b);
-            });
-          }
-
-          if (state.drawerTab === 'experience') {
-            var eTop = el('div', 'drawer-item-head');
-            eTop.appendChild(el('span', 'field-label', 'Internships & Experience'));
-            var addE = el('button', 'drawer-add', '+ Add Role');
-            addE.type = 'button';
-            addE.onclick = function () {
-              d.experience.unshift({
-                id: 'exp-' + Date.now(),
-                period: '2026 — Present',
-                role: 'Role Title',
-                company: 'Organization Name',
-                location: 'City, State',
-                summary: 'Key responsibilities and outcomes.'
-              });
-              renderDrawer();
-            };
-            eTop.appendChild(addE);
-            body.appendChild(eTop);
-
-            d.experience.forEach(function (exp, i) {
-              var b = el('div', 'drawer-item-block');
-              var h = el('div', 'drawer-item-head');
-              h.appendChild(el('span', 'row-num', 'Role ' + (i + 1)));
-              if (d.experience.length > 1) {
-                var rm = el('button', 'drawer-remove', 'Remove');
-                rm.type = 'button';
-                rm.onclick = function () {
-                  d.experience.splice(i, 1);
-                  renderDrawer();
-                };
-                h.appendChild(rm);
-              }
-              b.appendChild(h);
-              var row = el('div', 'form-row-2');
-              row.appendChild(makeField('Role Title', exp.role, function (v) { exp.role = v; }));
-              row.appendChild(makeField('Period', exp.period, function (v) { exp.period = v; }));
-              row.appendChild(makeField('Company', exp.company, function (v) { exp.company = v; }));
-              row.appendChild(makeField('Location', exp.location, function (v) { exp.location = v; }));
-              b.appendChild(row);
-              b.appendChild(makeField('Summary', exp.summary, function (v) { exp.summary = v; }, 'textarea', 3));
-              body.appendChild(b);
-            });
-
-            var edTop = el('div', 'drawer-item-block');
-            var edH = el('div', 'drawer-item-head');
-            edH.appendChild(el('span', 'field-label', 'Education'));
-            var addEd = el('button', 'drawer-add', '+ Add Entry');
-            addEd.type = 'button';
-            addEd.onclick = function () {
-              d.education.push({
-                id: 'edu-' + Date.now(),
-                period: 'Year',
-                degree: 'Degree or Qualification',
-                institution: 'Institution Name',
-                detail: 'CGPA or Percentage'
-              });
-              renderDrawer();
-            };
-            edH.appendChild(addEd);
-            edTop.appendChild(edH);
-            body.appendChild(edTop);
-
-            d.education.forEach(function (edu, i) {
-              var b = el('div', 'drawer-item-block');
-              var h = el('div', 'drawer-item-head');
-              h.appendChild(el('span', 'row-num', 'Entry ' + (i + 1)));
-              if (d.education.length > 1) {
-                var rm = el('button', 'drawer-remove', 'Remove');
-                rm.type = 'button';
-                rm.onclick = function () {
-                  d.education.splice(i, 1);
-                  renderDrawer();
-                };
-                h.appendChild(rm);
-              }
-              b.appendChild(h);
-              var row = el('div', 'form-row-2');
-              row.appendChild(makeField('Degree / Qualification', edu.degree, function (v) { edu.degree = v; }));
-              row.appendChild(makeField('Period', edu.period, function (v) { edu.period = v; }));
-              b.appendChild(row);
-              b.appendChild(makeField('Institution', edu.institution, function (v) { edu.institution = v; }));
-              b.appendChild(makeField('Score / Details', edu.detail, function (v) { edu.detail = v; }));
-              body.appendChild(b);
-            });
-          }
-        }
-
-        function openDrawer() {
-          state.draft = clone(state.profile);
-          state.drawerTab = 'identity';
-          renderDrawer();
-          document.getElementById('editor-drawer').classList.add('open');
-        }
-
-        function closeDrawer() {
-          document.getElementById('editor-drawer').classList.remove('open');
-        }
-
         // Event bindings
-        document.getElementById('open-editor-btn').onclick = openDrawer;
-        document.getElementById('footer-edit-btn').onclick = openDrawer;
-        document.getElementById('close-editor-btn').onclick = closeDrawer;
-        document.getElementById('cancel-editor-btn').onclick = closeDrawer;
-        document.getElementById('drawer-overlay').onclick = closeDrawer;
         document.getElementById('hero-resume-btn').onclick = handleDownloadResume;
         document.getElementById('print-fallback-btn').onclick = function () {
           window.print();
-        };
-
-        document.querySelectorAll('.drawer-tab').forEach(function (tab) {
-          tab.onclick = function () {
-            state.drawerTab = tab.getAttribute('data-tab');
-            renderDrawer();
-          };
-        });
-
-        document.getElementById('reset-defaults-btn').onclick = function () {
-          try {
-            localStorage.removeItem(STORAGE_KEY);
-          } catch (e) {}
-          state.profile = clone(DEFAULT_PROFILE);
-          render();
-          closeDrawer();
-        };
-
-        document.getElementById('editor-form').onsubmit = function (e) {
-          e.preventDefault();
-          var d = state.draft;
-          d.name = (d.name || '').trim() || state.profile.name;
-          d.jobTitle = (d.jobTitle || '').trim() || state.profile.jobTitle;
-          var cleanParas = d.aboutParagraphs.map(function (s) { return s.trim(); }).filter(Boolean);
-          var cleanCerts = d.certifications.map(function (s) { return s.trim(); }).filter(Boolean);
-          d.aboutParagraphs = cleanParas.length ? cleanParas : state.profile.aboutParagraphs;
-          d.certifications = cleanCerts.length ? cleanCerts : state.profile.certifications;
-          state.profile = d;
-          saveProfile(d);
-          render();
-          closeDrawer();
         };
 
         document.getElementById('copy-email-btn').onclick = async function () {
@@ -2567,12 +2001,33 @@
           ok.hidden = false;
         };
 
-        window.addEventListener('keydown', function (e) {
-          if (e.key === 'Escape') closeDrawer();
-        });
-
         render();
       })();
+    </script>
+    <script type="module">
+      import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-app.js';
+      import { getAnalytics, isSupported } from 'https://www.gstatic.com/firebasejs/11.6.0/firebase-analytics.js';
+
+      const firebaseConfig = {
+        apiKey: 'AIzaSyCJ4_JZIlkiFXYX1nzh8Rat-XatHDlyBv0',
+        authDomain: 'tejas-9d144.firebaseapp.com',
+        projectId: 'tejas-9d144',
+        storageBucket: 'tejas-9d144.firebasestorage.app',
+        messagingSenderId: '1009794206061',
+        appId: '1:1009794206061:web:b21f52125717d0fcaeb264',
+        measurementId: 'G-2D39E5SRXE'
+      };
+
+      const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
+      isSupported()
+        .then((supported) => {
+          if (supported) {
+            getAnalytics(app);
+          }
+        })
+        .catch(() => {
+          // Ignore Analytics errors when blocked or offline.
+        });
     </script>
   </body>
 </html>

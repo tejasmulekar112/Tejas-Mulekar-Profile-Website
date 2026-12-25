@@ -3,14 +3,9 @@ import { ArrowUpRight, Check, Copy, FileText, Mail, Phone, Printer } from 'lucid
 import { downloadValidatedPdf } from './utils/resumeDownload';
 import {
   CapabilityCategory,
-  clearSavedProfile,
-  DEFAULT_PROFILE,
-  loadProfile,
-  ProfileData,
-  saveProfile
+  DEFAULT_PROFILE
 } from './data/profileData';
 import { Header } from './components/Header';
-import { ProfileEditorDrawer } from './components/ProfileEditorDrawer';
 import { ResilientImage } from './components/ResilientImage';
 
 type FilterOption = 'All' | CapabilityCategory;
@@ -24,8 +19,7 @@ const FILTER_OPTIONS: FilterOption[] = [
 ];
 
 export default function App() {
-  const [profile, setProfile] = useState<ProfileData>(() => loadProfile());
-  const [isEditorOpen, setIsEditorOpen] = useState(false);
+  const profile = DEFAULT_PROFILE;
   const [selectedFilter, setSelectedFilter] = useState<FilterOption>('All');
   const [copiedEmail, setCopiedEmail] = useState(false);
   const [resumeState, setResumeState] = useState<'idle' | 'downloading' | 'error'>('idle');
@@ -40,16 +34,6 @@ export default function App() {
   useEffect(() => {
     document.title = `${profile.name} — ${profile.jobTitle}`;
   }, [profile.name, profile.jobTitle]);
-
-  const handleSaveProfile = (updated: ProfileData) => {
-    setProfile(updated);
-    saveProfile(updated);
-  };
-
-  const handleResetProfile = () => {
-    clearSavedProfile();
-    setProfile(DEFAULT_PROFILE);
-  };
 
   const handleCopyEmail = async () => {
     try {
@@ -130,7 +114,7 @@ export default function App() {
 
   return (
     <div id="top" className="min-h-screen bg-[#FAFAFA] text-[#111318]">
-      <Header name={profile.name} onEditClick={() => setIsEditorOpen(true)} />
+      <Header name={profile.name} />
 
       <main>
         {/* Hero Split */}
@@ -707,13 +691,6 @@ export default function App() {
             <span>{profile.jobTitle}</span>
           </p>
           <div className="no-print flex items-center gap-6">
-            <button
-              type="button"
-              onClick={() => setIsEditorOpen(true)}
-              className="font-medium text-[#4E5462] transition-colors hover:text-[#111318] whitespace-nowrap shrink-0 cursor-pointer"
-            >
-              Edit Profile
-            </button>
             <a
               href="#top"
               className="font-medium text-[#4E5462] transition-colors hover:text-[#111318] whitespace-nowrap shrink-0"
@@ -723,14 +700,6 @@ export default function App() {
           </div>
         </div>
       </footer>
-
-      <ProfileEditorDrawer
-        isOpen={isEditorOpen}
-        profile={profile}
-        onClose={() => setIsEditorOpen(false)}
-        onSave={handleSaveProfile}
-        onReset={handleResetProfile}
-      />
     </div>
   );
 }
