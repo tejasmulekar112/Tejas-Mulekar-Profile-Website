@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
-import { ArrowUpRight, Check, Copy, FileText, Mail, Phone } from 'lucide-react';
+import { ArrowUpRight, Check, Copy, FileText, Mail, Phone, Printer } from 'lucide-react';
+import { downloadValidatedPdf } from './utils/resumeDownload';
 import {
   CapabilityCategory,
   clearSavedProfile,
@@ -27,6 +28,8 @@ export default function App() {
   const [isEditorOpen, setIsEditorOpen] = useState(false);
   const [selectedFilter, setSelectedFilter] = useState<FilterOption>('All');
   const [copiedEmail, setCopiedEmail] = useState(false);
+  const [resumeState, setResumeState] = useState<'idle' | 'downloading' | 'error'>('idle');
+  const [resumeError, setResumeError] = useState('');
 
   const [senderName, setSenderName] = useState('');
   const [senderEmail, setSenderEmail] = useState('');
@@ -55,6 +58,28 @@ export default function App() {
       window.setTimeout(() => setCopiedEmail(false), 2200);
     } catch {
       setCopiedEmail(false);
+    }
+  };
+
+  const handleDownloadResume = async () => {
+    if (resumeState === 'downloading') return;
+    setResumeState('downloading');
+    setResumeError('');
+
+    const safeName = profile.name
+      .trim()
+      .replace(/[^a-zA-Z0-9]+/g, '_')
+      .replace(/^_|_$/g, '');
+    const result = await downloadValidatedPdf(
+      profile.resumeUrl,
+      `${safeName || 'Resume'}_Resume.pdf`
+    );
+
+    if (result.ok) {
+      setResumeState('idle');
+    } else {
+      setResumeState('error');
+      setResumeError(result.reason);
     }
   };
 
@@ -139,27 +164,47 @@ export default function App() {
                 </p>
               </div>
 
-              <div className="mt-10 flex flex-wrap items-center gap-6">
-                <a
-                  href="#contact"
-                  className="inline-flex items-center justify-center rounded-lg bg-[#1D4ED8] px-6 py-3 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#1E40AF] whitespace-nowrap shrink-0"
-                >
-                  Get in Touch
-                </a>
-                <a
-                  href={profile.resumeUrl}
-                  download="Tejas_Kailas_Mulekar_Resume.pdf"
-                  className="no-print inline-flex items-center gap-1.5 text-sm font-medium text-[#111318] underline decoration-[#C5CAD4] underline-offset-4 transition-colors duration-150 hover:decoration-[#111318] whitespace-nowrap shrink-0"
-                >
-                  <FileText className="h-4 w-4" aria-hidden="true" />
-                  Download Resume
-                </a>
-                <a
-                  href="#about"
-                  className="text-sm font-medium text-[#4E5462] transition-colors duration-150 hover:text-[#111318] whitespace-nowrap shrink-0"
-                >
-                  Read About Me
-                </a>
+              <div className="mt-10 space-y-3">
+                <div className="flex flex-wrap items-center gap-6">
+                  <a
+                    href="#contact"
+                    className="inline-flex items-center justify-center rounded-lg bg-[#1D4ED8] px-6 py-3 text-sm font-medium text-white transition-colors duration-150 hover:bg-[#1E40AF] whitespace-nowrap shrink-0"
+                  >
+                    Get in Touch
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleDownloadResume}
+                    disabled={resumeState === 'downloading'}
+                    className="no-print inline-flex items-center gap-1.5 text-sm font-medium text-[#111318] underline decoration-[#C5CAD4] underline-offset-4 transition-colors duration-150 hover:decoration-[#111318] disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
+                  >
+                    <FileText className="h-4 w-4" aria-hidden="true" />
+                    {resumeState === 'downloading' ? 'Preparing PDF…' : 'Download Resume'}
+                  </button>
+                  <a
+                    href="#about"
+                    className="text-sm font-medium text-[#4E5462] transition-colors duration-150 hover:text-[#111318] whitespace-nowrap shrink-0"
+                  >
+                    Read About Me
+                  </a>
+                </div>
+
+                {resumeState === 'error' && (
+                  <div
+                    role="alert"
+                    className="no-print flex flex-wrap items-center gap-3 text-xs text-red-700"
+                  >
+                    <span>{resumeError}</span>
+                    <button
+                      type="button"
+                      onClick={() => window.print()}
+                      className="inline-flex items-center gap-1 font-medium text-[#111318] underline underline-offset-2 whitespace-nowrap shrink-0 cursor-pointer"
+                    >
+                      <Printer className="h-3.5 w-3.5" aria-hidden="true" />
+                      Print / Save as PDF
+                    </button>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -520,14 +565,15 @@ export default function App() {
                       </a>
                     )}
                     {profile.resumeUrl && (
-                      <a
-                        href={profile.resumeUrl}
-                        download="Tejas_Kailas_Mulekar_Resume.pdf"
-                        className="inline-flex items-center gap-1 transition-colors hover:text-[#111318]"
+                      <button
+                        type="button"
+                        onClick={handleDownloadResume}
+                        disabled={resumeState === 'downloading'}
+                        className="no-print inline-flex items-center gap-1 transition-colors hover:text-[#111318] disabled:opacity-60 whitespace-nowrap shrink-0 cursor-pointer"
                       >
-                        Resume PDF
+                        {resumeState === 'downloading' ? 'Preparing PDF…' : 'Resume PDF'}
                         <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                      </a>
+                      </button>
                     )}
                   </div>
                 </div>

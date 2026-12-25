@@ -21,9 +21,2558 @@
       href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600;12..96,700&family=IBM+Plex+Mono:wght@400;500&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
+    <style>
+      :root {
+        --bg: #fafafa;
+        --surface: #ffffff;
+        --surface-muted: #f1f3f6;
+        --surface-subtle: #eceef2;
+        --border: #e4e6eb;
+        --border-strong: #d7dbe3;
+        --ink: #111318;
+        --ink-body: #323741;
+        --ink-secondary: #4e5462;
+        --ink-muted: #5c6372;
+        --accent: #1d4ed8;
+        --accent-hover: #1e40af;
+        --accent-soft: #eef2ff;
+        --accent-soft-ink: #1e3a8a;
+        --danger: #b91c1c;
+        --font-display: "Bricolage Grotesque", ui-sans-serif, system-ui, -apple-system, sans-serif;
+        --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+        --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+      }
+
+      *, *::before, *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        font-family: var(--font-sans);
+        background-color: var(--bg);
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-sans);
+        line-height: 1.5;
+      }
+
+      ::selection {
+        background: rgba(29, 78, 216, 0.15);
+        color: var(--ink);
+      }
+
+      h1, h2, h3, h4, .font-display {
+        font-family: var(--font-display);
+      }
+
+      .font-mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .tabular-nums {
+        font-variant-numeric: tabular-nums;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button, input, textarea, select {
+        font-family: inherit;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 2px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        margin: 0 auto;
+        padding-left: 1.25rem;
+        padding-right: 1.25rem;
+      }
+
+      @media (min-width: 640px) {
+        .container {
+          padding-left: 2rem;
+          padding-right: 2rem;
+        }
+      }
+
+      /* Header (3-zone contract) */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 30;
+        border-bottom: 1px solid var(--border);
+        background: rgba(250, 250, 250, 0.92);
+        backdrop-filter: blur(12px);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+        height: 4rem;
+      }
+
+      .brand {
+        font-family: var(--font-display);
+        font-size: 1.125rem;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        max-width: 220px;
+      }
+
+      @media (min-width: 640px) {
+        .brand {
+          max-width: none;
+        }
+      }
+
+      .nav-links {
+        display: none;
+        align-items: center;
+        gap: 2rem;
+      }
+
+      @media (min-width: 768px) {
+        .nav-links {
+          display: flex;
+        }
+      }
+
+      .nav-links a {
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink-secondary);
+        text-decoration: none;
+        text-underline-offset: 4px;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 150ms ease;
+      }
+
+      .nav-links a:hover {
+        color: var(--ink);
+        text-decoration: underline;
+      }
+
+      /* Buttons */
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.45rem;
+        border-radius: 0.5rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        line-height: 1.25;
+        text-decoration: none;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        border: 1px solid transparent;
+        transition: background-color 150ms ease, color 150ms ease, border-color 150ms ease;
+      }
+
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: wait;
+      }
+
+      .btn-dark {
+        background: var(--ink);
+        color: #ffffff;
+        padding: 0.55rem 1rem;
+      }
+
+      .btn-dark:hover:not(:disabled) {
+        background: var(--accent);
+      }
+
+      .btn-primary {
+        background: var(--accent);
+        color: #ffffff;
+        padding: 0.75rem 1.5rem;
+      }
+
+      .btn-primary:hover:not(:disabled) {
+        background: var(--accent-hover);
+      }
+
+      .btn-outline {
+        background: var(--surface);
+        border-color: var(--border-strong);
+        color: var(--ink);
+        padding: 0.5rem 1rem;
+      }
+
+      .btn-outline:hover:not(:disabled) {
+        background: var(--surface-muted);
+      }
+
+      .btn-link {
+        background: transparent;
+        border: none;
+        padding: 0;
+        color: var(--ink);
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: underline;
+        text-decoration-color: #c5cad4;
+        text-underline-offset: 4px;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: color 150ms ease, text-decoration-color 150ms ease;
+      }
+
+      .btn-link:hover {
+        text-decoration-color: var(--ink);
+      }
+
+      .btn-quiet {
+        background: transparent;
+        border: none;
+        padding: 0;
+        color: var(--ink-secondary);
+        font-size: 0.875rem;
+        font-weight: 500;
+        text-decoration: none;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: color 150ms ease;
+      }
+
+      .btn-quiet:hover {
+        color: var(--ink);
+      }
+
+      .btn-accent-link {
+        color: var(--accent);
+        text-decoration: none;
+        font-size: 0.875rem;
+        font-weight: 500;
+        display: inline-flex;
+        align-items: center;
+        gap: 0.375rem;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .btn-accent-link:hover {
+        text-decoration: underline;
+      }
+
+      /* Hero */
+      .hero {
+        padding-top: 2.5rem;
+        padding-bottom: 3.5rem;
+      }
+
+      @media (min-width: 640px) {
+        .hero {
+          padding-top: 3.5rem;
+          padding-bottom: 5rem;
+        }
+      }
+
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      @media (min-width: 1024px) {
+        .hero-grid {
+          grid-template-columns: 7fr 5fr;
+          align-items: stretch;
+          gap: 3rem;
+        }
+      }
+
+      .hero-copy {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 0.5rem 0;
+      }
+
+      .kicker {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+        color: var(--ink-secondary);
+      }
+
+      .hero-title {
+        margin: 1.25rem 0 0;
+        font-family: var(--font-display);
+        font-size: clamp(2.5rem, 5vw, 4.25rem);
+        font-weight: 600;
+        line-height: 1.04;
+        letter-spacing: -0.025em;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+
+      .hero-tagline {
+        margin: 1.5rem 0 0;
+        max-width: 42rem;
+        font-family: var(--font-display);
+        font-size: clamp(1.25rem, 2.2vw, 1.5rem);
+        font-weight: 500;
+        line-height: 1.3;
+        letter-spacing: -0.015em;
+        color: #1e222b;
+      }
+
+      .hero-summary {
+        margin: 1.25rem 0 0;
+        max-width: 62ch;
+        font-size: 1rem;
+        line-height: 1.65;
+        color: var(--ink-secondary);
+      }
+
+      .hero-actions-wrap {
+        margin-top: 2.5rem;
+      }
+
+      .hero-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      .resume-error {
+        margin-top: 0.75rem;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.75rem;
+        font-size: 0.75rem;
+        color: var(--danger);
+      }
+
+      .portrait-frame {
+        aspect-ratio: 1 / 1;
+        width: 100%;
+        overflow: hidden;
+        border-radius: 1rem;
+        background: #eef0f4;
+      }
+
+      @media (min-width: 1024px) {
+        .portrait-frame {
+          height: 100%;
+          min-height: 440px;
+          max-height: 520px;
+        }
+      }
+
+      .portrait-frame img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: top;
+        display: block;
+      }
+
+      .img-fallback {
+        width: 100%;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(135deg, #f1f3f6 0%, #e9ecf1 50%, #dfe4ec 100%);
+        color: var(--ink-secondary);
+        padding: 1.5rem;
+        text-align: center;
+      }
+
+      .img-fallback-title {
+        font-family: var(--font-display);
+        font-size: 1.05rem;
+        font-weight: 600;
+        color: var(--ink);
+        margin: 0.5rem 0 0;
+      }
+
+      .img-fallback-sub {
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+        margin: 0.25rem 0 0;
+      }
+
+      /* Summary Strip */
+      .summary-strip {
+        margin-top: 3rem;
+        padding-top: 2rem;
+        border-top: 1px solid var(--border);
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.5rem;
+      }
+
+      @media (min-width: 640px) {
+        .summary-strip {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .summary-strip {
+          margin-top: 4rem;
+          grid-template-columns: repeat(4, 1fr);
+          gap: 2rem;
+        }
+      }
+
+      .summary-label {
+        margin: 0;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--ink-muted);
+      }
+
+      .summary-value {
+        margin: 0.25rem 0 0;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Sections */
+      .section {
+        border-top: 1px solid var(--border);
+        scroll-margin-top: 4rem;
+      }
+
+      .section-white {
+        background: var(--surface);
+      }
+
+      .section-neutral {
+        background: var(--bg);
+      }
+
+      .section-inner {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+      }
+
+      @media (min-width: 640px) {
+        .section-inner {
+          padding-top: 6rem;
+          padding-bottom: 6rem;
+        }
+      }
+
+      .section-index {
+        margin: 0;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink-muted);
+      }
+
+      .section-heading {
+        margin: 0.75rem 0 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.875rem, 3vw, 2.25rem);
+        font-weight: 600;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        text-wrap: balance;
+      }
+
+      /* About */
+      .about-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      @media (min-width: 1024px) {
+        .about-grid {
+          grid-template-columns: 4fr 8fr;
+          gap: 3rem;
+        }
+      }
+
+      .about-side {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      .about-quote {
+        margin: 0;
+        padding-top: 0.5rem;
+        font-size: 1rem;
+        line-height: 1.6;
+        font-style: italic;
+        color: var(--ink-secondary);
+      }
+
+      .about-meta {
+        border-top: 1px solid var(--border);
+        padding-top: 1.25rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.875rem;
+        font-size: 0.875rem;
+      }
+
+      .about-meta-label {
+        margin: 0;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--ink-muted);
+      }
+
+      .about-meta-value {
+        margin: 0.25rem 0 0;
+        color: var(--ink-body);
+        line-height: 1.55;
+      }
+
+      .about-main {
+        display: flex;
+        flex-direction: column;
+        gap: 2.5rem;
+      }
+
+      @media (min-width: 1024px) {
+        .about-main {
+          padding-left: 1.5rem;
+        }
+      }
+
+      .prose {
+        max-width: 65ch;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+        font-size: 1rem;
+        line-height: 1.7;
+        color: var(--ink-body);
+      }
+
+      .prose p {
+        margin: 0;
+      }
+
+      .workspace-figure {
+        margin: 0;
+        overflow: hidden;
+        border-radius: 1rem;
+        background: #eef0f4;
+      }
+
+      .workspace-media {
+        aspect-ratio: 16 / 9;
+        width: 100%;
+        overflow: hidden;
+      }
+
+      .workspace-media img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        display: block;
+      }
+
+      .workspace-caption {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        background: #f5f6f8;
+        padding: 0.75rem 1.25rem;
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+      }
+
+      /* Profile & Filter Bar */
+      .profile-header {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      @media (min-width: 1024px) {
+        .profile-header {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+        }
+      }
+
+      .segmented {
+        display: inline-flex;
+        flex-wrap: wrap;
+        width: fit-content;
+        max-width: 100%;
+        align-items: center;
+        gap: 0.25rem;
+        border-radius: 0.5rem;
+        background: var(--surface-subtle);
+        padding: 0.25rem;
+      }
+
+      .seg-btn {
+        border: none;
+        border-radius: 0.375rem;
+        background: transparent;
+        padding: 0.4rem 0.75rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--ink-muted);
+        white-space: nowrap;
+        flex-shrink: 0;
+        cursor: pointer;
+        transition: background-color 150ms ease, color 150ms ease;
+      }
+
+      .seg-btn:hover {
+        color: var(--ink);
+      }
+
+      .seg-btn.active {
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: 0 1px 2px rgba(17, 19, 24, 0.08);
+      }
+
+      /* Hairline Ledger Lists */
+      .ledger {
+        margin-top: 3rem;
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .ledger-row {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.875rem;
+        padding: 2rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .ledger-row:last-child {
+        border-bottom: none;
+      }
+
+      @media (min-width: 1024px) {
+        .ledger-row.cap-row {
+          grid-template-columns: 4fr 8fr;
+          gap: 2rem;
+          align-items: start;
+        }
+        .ledger-row.exp-row {
+          grid-template-columns: 3fr 9fr;
+          gap: 2rem;
+          align-items: start;
+        }
+      }
+
+      .cap-head {
+        display: flex;
+        align-items: baseline;
+        gap: 0.75rem;
+      }
+
+      .row-num {
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+      }
+
+      .row-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.25rem;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        color: var(--ink);
+      }
+
+      .row-body {
+        display: flex;
+        flex-direction: column;
+        gap: 0.65rem;
+      }
+
+      .row-desc {
+        margin: 0;
+        max-width: 65ch;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--ink-secondary);
+      }
+
+      .row-tools {
+        margin: 0;
+        font-size: 0.75rem;
+        font-weight: 500;
+        line-height: 1.6;
+        color: var(--ink-muted);
+      }
+
+      .row-meta {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem;
+        font-size: 0.875rem;
+        color: var(--ink-secondary);
+      }
+
+      .row-period {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        color: var(--ink-muted);
+      }
+
+      /* Projects & Education Sub-grids */
+      .sub-grid {
+        margin-top: 4rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      @media (min-width: 1024px) {
+        .sub-grid.proj-layout {
+          grid-template-columns: 4fr 8fr;
+        }
+        .sub-grid.edu-layout {
+          grid-template-columns: 3fr 9fr;
+        }
+      }
+
+      .sub-heading {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.5rem;
+        font-weight: 600;
+        letter-spacing: -0.015em;
+        color: var(--ink);
+      }
+
+      .sub-heading-sm {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.125rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+      }
+
+      .sub-note {
+        margin: 0.5rem 0 0;
+        max-width: 34ch;
+        font-size: 0.875rem;
+        line-height: 1.6;
+        color: var(--ink-muted);
+      }
+
+      .proj-list {
+        border-top: 1px solid var(--border);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .proj-item {
+        padding: 1.5rem 0;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .proj-item:last-child {
+        border-bottom: none;
+      }
+
+      .proj-top {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem;
+      }
+
+      .proj-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.125rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+      }
+
+      .proj-domain {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--ink-muted);
+      }
+
+      .proj-summary {
+        margin: 0.5rem 0 0;
+        max-width: 65ch;
+        font-size: 0.875rem;
+        line-height: 1.65;
+        color: var(--ink-secondary);
+      }
+
+      .edu-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+
+      @media (min-width: 640px) {
+        .edu-grid {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .edu-item {
+        display: flex;
+        flex-direction: column;
+        gap: 0.35rem;
+      }
+
+      .edu-period {
+        margin: 0;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+      }
+
+      .edu-degree {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+      }
+
+      .edu-school {
+        margin: 0;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink-body);
+      }
+
+      .edu-detail {
+        margin: 0;
+        font-size: 0.875rem;
+        color: var(--ink-muted);
+        font-variant-numeric: tabular-nums;
+      }
+
+      /* Contact */
+      .contact-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 3rem;
+      }
+
+      @media (min-width: 1024px) {
+        .contact-grid {
+          grid-template-columns: 5fr 7fr;
+          gap: 3rem;
+        }
+        .contact-form-wrap {
+          padding-left: 2rem;
+        }
+      }
+
+      .contact-info {
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      .contact-lead {
+        margin: 0;
+        max-width: 44ch;
+        font-size: 1rem;
+        line-height: 1.6;
+        color: var(--ink-secondary);
+      }
+
+      .contact-email-link {
+        font-family: var(--font-display);
+        font-size: 1.125rem;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+        text-decoration: underline;
+        text-decoration-color: #c5cad4;
+        text-underline-offset: 4px;
+        word-break: break-all;
+        transition: color 150ms ease, text-decoration-color 150ms ease;
+      }
+
+      .contact-email-link:hover {
+        color: var(--accent);
+        text-decoration-color: var(--accent);
+      }
+
+      .contact-phone {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink);
+        text-decoration: none;
+      }
+
+      .contact-phone:hover {
+        color: var(--accent);
+      }
+
+      .contact-actions {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1rem;
+        padding-top: 0.25rem;
+      }
+
+      .social-row {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 1.5rem;
+        border-top: 1px solid var(--border);
+        padding-top: 1.25rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: var(--ink-secondary);
+      }
+
+      .social-row a,
+      .social-row button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        color: var(--ink-secondary);
+        text-decoration: none;
+        background: none;
+        border: none;
+        padding: 0;
+        font-size: 0.875rem;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        flex-shrink: 0;
+        transition: color 150ms ease;
+      }
+
+      .social-row a:hover,
+      .social-row button:hover {
+        color: var(--ink);
+      }
+
+      /* Form Card */
+      .form-card {
+        border: 1px solid var(--border);
+        border-radius: 1rem;
+        background: var(--surface);
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      @media (min-width: 640px) {
+        .form-card {
+          padding: 2rem;
+        }
+      }
+
+      .form-card-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .form-card-sub {
+        margin: 0.25rem 0 0;
+        font-size: 0.875rem;
+        color: var(--ink-muted);
+      }
+
+      .form-row-2 {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .form-row-2 {
+          grid-template-columns: repeat(2, 1fr);
+        }
+      }
+
+      .field-label {
+        display: block;
+        margin-bottom: 0.375rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--ink-secondary);
+      }
+
+      .field-input,
+      .field-textarea,
+      .field-select {
+        width: 100%;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border-strong);
+        background: var(--bg);
+        padding: 0.625rem 0.875rem;
+        font-size: 0.875rem;
+        color: var(--ink);
+        transition: border-color 150ms ease, background-color 150ms ease;
+      }
+
+      .field-input:focus,
+      .field-textarea:focus,
+      .field-select:focus {
+        border-color: var(--accent);
+        background: var(--surface);
+        outline: none;
+      }
+
+      .field-textarea {
+        resize: vertical;
+      }
+
+      .form-status-ok {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        border-radius: 0.5rem;
+        background: var(--accent-soft);
+        color: var(--accent-soft-ink);
+        padding: 0.75rem 1rem;
+        font-size: 0.875rem;
+      }
+
+      .form-status-err {
+        margin: 0;
+        font-size: 0.875rem;
+        color: var(--danger);
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 1rem;
+        padding-top: 2rem;
+        padding-bottom: 2rem;
+        font-size: 0.875rem;
+        color: var(--ink-muted);
+      }
+
+      @media (min-width: 640px) {
+        .footer-inner {
+          flex-direction: row;
+          align-items: center;
+        }
+      }
+
+      .footer-links {
+        display: flex;
+        align-items: center;
+        gap: 1.5rem;
+      }
+
+      /* Editor Drawer */
+      .drawer-backdrop {
+        position: fixed;
+        inset: 0;
+        z-index: 50;
+        display: none;
+        justify-content: flex-end;
+      }
+
+      .drawer-backdrop.open {
+        display: flex;
+      }
+
+      .drawer-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(17, 19, 24, 0.4);
+        backdrop-filter: blur(2px);
+      }
+
+      .drawer-panel {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: 36rem;
+        height: 100%;
+        background: var(--bg);
+        box-shadow: -8px 0 32px rgba(17, 19, 24, 0.16);
+        display: flex;
+        flex-direction: column;
+      }
+
+      .drawer-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+        padding: 1rem 1.5rem;
+      }
+
+      .drawer-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: 1.125rem;
+        font-weight: 600;
+        color: var(--ink);
+      }
+
+      .drawer-sub {
+        margin: 0.15rem 0 0;
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+      }
+
+      .drawer-close {
+        width: 2.5rem;
+        height: 2.5rem;
+        border: none;
+        border-radius: 0.5rem;
+        background: transparent;
+        color: var(--ink-secondary);
+        font-size: 1.25rem;
+        cursor: pointer;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .drawer-close:hover {
+        background: var(--surface-muted);
+        color: var(--ink);
+      }
+
+      .drawer-tabs {
+        border-bottom: 1px solid var(--border);
+        background: var(--surface);
+        padding: 0.625rem 1.5rem;
+      }
+
+      .drawer-tabs-inner {
+        display: flex;
+        gap: 0.25rem;
+        background: var(--surface-muted);
+        border-radius: 0.5rem;
+        padding: 0.25rem;
+      }
+
+      .drawer-tab {
+        flex: 1;
+        border: none;
+        border-radius: 0.375rem;
+        background: transparent;
+        padding: 0.4rem 0.5rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--ink-muted);
+        white-space: nowrap;
+        cursor: pointer;
+      }
+
+      .drawer-tab.active {
+        background: var(--surface);
+        color: var(--ink);
+        box-shadow: 0 1px 2px rgba(17, 19, 24, 0.08);
+      }
+
+      .drawer-body {
+        flex: 1;
+        overflow-y: auto;
+        padding: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 1.25rem;
+      }
+
+      .drawer-foot {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        border-top: 1px solid var(--border);
+        background: var(--surface);
+        padding: 1rem 1.5rem;
+      }
+
+      .drawer-item-block {
+        border-top: 1px solid var(--border);
+        padding-top: 1rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.75rem;
+      }
+
+      .drawer-item-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .drawer-remove {
+        border: none;
+        background: none;
+        padding: 0;
+        font-size: 0.75rem;
+        color: var(--ink-muted);
+        cursor: pointer;
+      }
+
+      .drawer-remove:hover {
+        color: var(--danger);
+      }
+
+      .drawer-add {
+        border: none;
+        background: none;
+        padding: 0;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--accent);
+        cursor: pointer;
+      }
+
+      .drawer-add:hover {
+        text-decoration: underline;
+      }
+
+      .drawer-panel .field-input,
+      .drawer-panel .field-textarea,
+      .drawer-panel .field-select {
+        background: var(--surface);
+      }
+
+      .empty-state {
+        margin-top: 3rem;
+        border-top: 1px solid var(--border);
+        padding: 3rem 0;
+        text-align: center;
+        font-size: 0.875rem;
+        color: var(--ink-muted);
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+        *, *::before, *::after {
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      @media print {
+        .site-header,
+        .no-print,
+        .drawer-backdrop {
+          display: none !important;
+        }
+        body {
+          background: #ffffff !important;
+        }
+        .section,
+        .hero {
+          padding-top: 1.5rem !important;
+          padding-bottom: 1.5rem !important;
+          break-inside: avoid;
+        }
+      }
+    </style>
   </head>
-  <body class="bg-[#FAFAFA] text-[#111318] antialiased selection:bg-[#1D4ED8]/15 selection:text-[#111318]">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <div id="top">
+      <header class="site-header">
+        <div class="container header-inner">
+          <a href="#top" class="brand" id="header-brand">Tejas Kailas Mulekar</a>
+          <nav class="nav-links" aria-label="Primary navigation">
+            <a href="#about">About</a>
+            <a href="#profile">Profile</a>
+            <a href="#experience">Experience</a>
+            <a href="#contact">Contact</a>
+          </nav>
+          <button type="button" class="btn btn-dark" id="open-editor-btn">Edit Profile</button>
+        </div>
+      </header>
+
+      <main>
+        <!-- Hero -->
+        <section class="hero">
+          <div class="container">
+            <div class="hero-grid">
+              <div class="hero-copy">
+                <div>
+                  <div class="kicker">
+                    <span id="hero-role">Embedded Systems &amp; IoT Engineer</span>
+                    <span aria-hidden="true">·</span>
+                    <span id="hero-location">Pune, Maharashtra</span>
+                  </div>
+                  <h1 class="hero-title" id="hero-name">Tejas Kailas Mulekar</h1>
+                  <p class="hero-tagline" id="hero-tagline">
+                    Building real-time hardware prototypes, signal processing workflows, and connected web applications.
+                  </p>
+                  <p class="hero-summary" id="hero-summary">
+                    Electronics and Communication Engineering undergraduate (B.E. 2027, 8.74 CGPA) with hands-on experience in embedded systems, Internet of Things (IoT), signal processing, and full-stack web development.
+                  </p>
+                </div>
+
+                <div class="hero-actions-wrap">
+                  <div class="hero-actions">
+                    <a href="#contact" class="btn btn-primary">Get in Touch</a>
+                    <button type="button" class="btn-link no-print" id="hero-resume-btn">
+                      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+                      <span id="hero-resume-label">Download Resume</span>
+                    </button>
+                    <a href="#about" class="btn-quiet">Read About Me</a>
+                  </div>
+                  <div class="resume-error no-print" id="resume-error-box" hidden role="alert">
+                    <span id="resume-error-text"></span>
+                    <button type="button" class="btn-link" id="print-fallback-btn" style="font-size: 0.75rem;">Print / Save as PDF</button>
+                  </div>
+                </div>
+              </div>
+
+              <div class="portrait-frame" id="portrait-container">
+                <img
+                  id="hero-portrait"
+                  src="./assets/aistudio/Photo_Ai_3e3849e3.png"
+                  alt="Portrait of Tejas Kailas Mulekar, Embedded Systems and IoT Engineer"
+                  referrerpolicy="no-referrer"
+                />
+              </div>
+            </div>
+
+            <div class="summary-strip" id="summary-strip"></div>
+          </div>
+        </section>
+
+        <!-- About -->
+        <section id="about" class="section section-white">
+          <div class="container section-inner">
+            <div class="about-grid">
+              <div class="about-side">
+                <p class="section-index">01. About</p>
+                <h2 class="section-heading" id="about-heading">
+                  Bridging hardware sensing with practical software.
+                </h2>
+                <blockquote class="about-quote" id="about-quote"></blockquote>
+                <div class="about-meta">
+                  <div>
+                    <p class="about-meta-label">Languages</p>
+                    <p class="about-meta-value" id="about-languages"></p>
+                  </div>
+                  <div>
+                    <p class="about-meta-label">Certifications</p>
+                    <p class="about-meta-value" id="about-certs"></p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="about-main">
+                <div class="prose" id="about-paragraphs"></div>
+                <figure class="workspace-figure">
+                  <div class="workspace-media" id="workspace-container">
+                    <img
+                      id="about-workspace"
+                      src="./src/assets/images/workspace_studio_1798105847909.jpg"
+                      alt="Minimalist desk workspace with natural window light"
+                      referrerpolicy="no-referrer"
+                    />
+                  </div>
+                  <figcaption class="workspace-caption">
+                    <span id="workspace-focus"></span>
+                    <span id="workspace-location"></span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Job Profile & Projects -->
+        <section id="profile" class="section section-neutral">
+          <div class="container section-inner">
+            <div class="profile-header">
+              <div>
+                <p class="section-index">02. Job Profile</p>
+                <h2 class="section-heading">Technical skills and selected projects</h2>
+              </div>
+              <div class="segmented no-print" role="group" aria-label="Filter technical skill areas" id="skill-filters"></div>
+            </div>
+
+            <div id="capabilities-container"></div>
+
+            <div class="sub-grid proj-layout">
+              <div>
+                <h3 class="sub-heading">Key Projects</h3>
+                <p class="sub-note">
+                  Hands-on prototypes combining microcontrollers, sensors, signal processing, and live web telemetry.
+                </p>
+              </div>
+              <div class="proj-list" id="projects-container"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Experience & Education -->
+        <section id="experience" class="section section-white">
+          <div class="container section-inner">
+            <div>
+              <p class="section-index">03. Experience</p>
+              <h2 class="section-heading">Internships and academic background</h2>
+            </div>
+
+            <div class="ledger" id="experience-container"></div>
+
+            <div class="sub-grid edu-layout">
+              <div>
+                <h3 class="sub-heading-sm">Education</h3>
+              </div>
+              <div class="edu-grid" id="education-container"></div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Contact -->
+        <section id="contact" class="section section-neutral">
+          <div class="container section-inner">
+            <div class="contact-grid">
+              <div class="contact-info">
+                <p class="section-index">04. Contact</p>
+                <h2 class="section-heading">Let’s start a conversation</h2>
+                <p class="contact-lead">
+                  Seeking entry-level roles and internships in Embedded Systems, IoT, or Electronics Engineering. Reach out directly by email or phone.
+                </p>
+
+                <div>
+                  <p class="about-meta-label" style="margin-bottom: 0.25rem;">Direct Email</p>
+                  <a href="mailto:tejasmulekar112@gmail.com" class="contact-email-link" id="contact-email">tejasmulekar112@gmail.com</a>
+                </div>
+
+                <div id="contact-phone-wrap">
+                  <p class="about-meta-label" style="margin-bottom: 0.25rem;">Phone</p>
+                  <a href="tel:+919881015094" class="contact-phone" id="contact-phone">+91 9881015094</a>
+                </div>
+
+                <div class="contact-actions no-print">
+                  <button type="button" class="btn btn-outline" id="copy-email-btn">Copy Email</button>
+                  <a href="mailto:tejasmulekar112@gmail.com" class="btn-accent-link" id="open-mail-link">Open Mail App</a>
+                </div>
+
+                <div class="social-row" id="social-row"></div>
+              </div>
+
+              <div class="contact-form-wrap no-print">
+                <form class="form-card" id="contact-form" novalidate>
+                  <div>
+                    <h3 class="form-card-title">Write a note</h3>
+                    <p class="form-card-sub">Prepare a message below to copy or open in your email client.</p>
+                  </div>
+
+                  <div class="form-row-2">
+                    <div>
+                      <label for="sender-name" class="field-label">Your Name</label>
+                      <input type="text" id="sender-name" class="field-input" placeholder="Alex Rivera" />
+                    </div>
+                    <div>
+                      <label for="sender-email" class="field-label">Your Email</label>
+                      <input type="email" id="sender-email" class="field-input" placeholder="alex@example.com" />
+                    </div>
+                  </div>
+
+                  <div>
+                    <label for="sender-message" class="field-label">Message</label>
+                    <textarea id="sender-message" rows="4" class="field-textarea" placeholder="Share details about the internship, role, or project..."></textarea>
+                  </div>
+
+                  <p class="form-status-err" id="form-error" role="alert" hidden></p>
+                  <div class="form-status-ok" id="form-success" role="status" hidden>
+                    <span>Draft ready and copied to your clipboard.</span>
+                    <a href="mailto:tejasmulekar112@gmail.com" id="form-mailto-link" style="font-weight: 500; text-decoration: underline;">Send via Email App</a>
+                  </div>
+
+                  <div class="contact-actions">
+                    <button type="submit" class="btn btn-dark" style="padding: 0.625rem 1.25rem;">Prepare Message</button>
+                    <a href="mailto:tejasmulekar112@gmail.com" class="btn-quiet" id="form-alt-mailto">Or open mail client</a>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <footer class="site-footer">
+        <div class="container footer-inner">
+          <p id="footer-copy"></p>
+          <div class="footer-links no-print">
+            <button type="button" class="btn-quiet" id="footer-edit-btn">Edit Profile</button>
+            <a href="#top" class="btn-quiet">Back to Top</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- Edit Profile Drawer -->
+    <div class="drawer-backdrop no-print" id="editor-drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+      <div class="drawer-overlay" id="drawer-overlay"></div>
+      <form class="drawer-panel" id="editor-form">
+        <div class="drawer-head">
+          <div>
+            <h2 class="drawer-title" id="drawer-title">Edit Profile</h2>
+            <p class="drawer-sub">Changes save in your browser and update the page immediately.</p>
+          </div>
+          <button type="button" class="drawer-close" id="close-editor-btn" aria-label="Close editor">×</button>
+        </div>
+
+        <div class="drawer-tabs">
+          <div class="drawer-tabs-inner" id="drawer-tabs">
+            <button type="button" class="drawer-tab active" data-tab="identity">Identity</button>
+            <button type="button" class="drawer-tab" data-tab="about">About</button>
+            <button type="button" class="drawer-tab" data-tab="capabilities">Job Profile</button>
+            <button type="button" class="drawer-tab" data-tab="experience">Experience</button>
+          </div>
+        </div>
+
+        <div class="drawer-body" id="drawer-body"></div>
+
+        <div class="drawer-foot">
+          <button type="button" class="btn-quiet" id="reset-defaults-btn" style="font-size: 0.75rem;">Reset Defaults</button>
+          <div style="display: flex; gap: 0.75rem;">
+            <button type="button" class="btn btn-outline" id="cancel-editor-btn">Cancel</button>
+            <button type="submit" class="btn btn-primary" style="padding: 0.55rem 1.25rem;">Save Changes</button>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <script>
+      (function () {
+        var STORAGE_KEY = 'personal_onepage_profile_v2';
+        var PREVIOUS_PORTRAIT = '/src/assets/images/profile_portrait_1798105848323.jpg';
+        var CATEGORIES = ['Embedded & IoT', 'Electronics', 'Software & Web', 'Tools'];
+        var FILTERS = ['All'].concat(CATEGORIES);
+        var PDF_MAGIC = [0x25, 0x50, 0x44, 0x46, 0x2d];
+
+        var DEFAULT_PROFILE = {
+          name: 'Tejas Kailas Mulekar',
+          jobTitle: 'Embedded Systems & IoT Engineer',
+          tagline:
+            'Building real-time hardware prototypes, signal processing workflows, and connected web applications.',
+          summary:
+            'Electronics and Communication Engineering undergraduate (B.E. 2027, 8.74 CGPA) with hands-on experience in embedded systems, Internet of Things (IoT), signal processing, and full-stack web development.',
+          location: 'Pune, Maharashtra',
+          availability: 'Seeking Entry-Level Role or Internship',
+          academicStanding: 'B.E. 2027 · 8.74 CGPA',
+          currentFocus: 'Embedded Systems, IoT & Electronics',
+          phone: '+91 9881015094',
+          email: 'tejasmulekar112@gmail.com',
+          linkedinUrl: 'https://www.linkedin.com/in/tejas-mulekar-652a0939a/',
+          githubUrl: 'https://github.com/tejasmulekar112',
+          websiteUrl: '',
+          resumeUrl: '/assets/aistudio/Tejas_Mulekar_ATS_Resume_fc5ceff2.pdf',
+          portraitUrl: '/assets/aistudio/Photo_Ai_3e3849e3.png',
+          workspaceUrl: './src/assets/images/workspace_studio_1798105847909.jpg',
+          aboutHeading: 'Bridging hardware sensing with practical software.',
+          aboutParagraphs: [
+            'I am an Electronics and Communication Engineering undergraduate at K J College of Engineering and Management Research, Pune (SPPU), building on a Diploma in Computer Engineering from Government Polytechnic, Pune and an ITI in Electrician from Akola.',
+            'My hands-on work spans ESP32 microcontroller programming, real-time sensor interfacing, Fast Fourier Transform (FFT) vibration analysis, and Python-based web dashboards. I enjoy taking a system from breadboard and PCB prototyping through to live telemetry monitoring in the browser.',
+            'I am currently seeking an entry-level role or internship in Embedded Systems, IoT, or Electronics Engineering where I can contribute to dependable hardware-software products.'
+          ],
+          aboutQuote:
+            'Reliable engineering happens where clean circuits, accurate signal analysis, and clear software meet.',
+          languages: 'English, Hindi, Marathi',
+          certifications: [
+            'IoT and Embedded Systems (ESP32 Projects)',
+            'Fundamentals of Python',
+            'Analog Electronics (Udemy)',
+            'Electronic Devices & Circuits'
+          ],
+          capabilities: [
+            {
+              id: 'cap-1',
+              title: 'Embedded Systems & Hardware',
+              category: 'Embedded & IoT',
+              description:
+                'Programming microcontrollers, interfacing sensors and wireless modules, and assembling functional hardware prototypes for real-time monitoring and automation.',
+              tools:
+                'ESP32 · Arduino · PIC18F4550 · RFID · ADXL345 Accelerometer · Sensor Interfacing · PCB Prototyping'
+            },
+            {
+              id: 'cap-2',
+              title: 'Electronics & Communication',
+              category: 'Electronics',
+              description:
+                'Applying core analog and digital circuit principles alongside wireless communication and frequency-domain vibration analysis for predictive maintenance.',
+              tools:
+                'Digital Electronics · Analog Electronics · Wireless Communication · Signal Processing (FFT)'
+            },
+            {
+              id: 'cap-3',
+              title: 'Programming & Web Development',
+              category: 'Software & Web',
+              description:
+                'Writing firmware in C/C++ and building backend tracking workflows and responsive monitoring interfaces using Python and modern frontend technologies.',
+              tools: 'Python · C/C++ · HTML · CSS · JavaScript · Frontend Web Development'
+            },
+            {
+              id: 'cap-4',
+              title: 'Tools & Engineering Software',
+              category: 'Tools',
+              description:
+                'Using simulation, signal analysis, version control, and development environments to test, debug, and collaborate efficiently on hardware-software projects.',
+              tools: 'MATLAB · Visual Studio Code (VS Code) · Git'
+            }
+          ],
+          projects: [
+            {
+              id: 'proj-1',
+              title: 'Early Motor Bearing Fault Detection System (MB-Sense)',
+              domain: 'Embedded Systems & IoT',
+              summary:
+                'Built an industrial predictive maintenance prototype combining ESP32, ADXL345 accelerometer, and FFT frequency analysis to detect early motor bearing wear in real time.'
+            },
+            {
+              id: 'proj-2',
+              title: 'RFID-Based Smart Attendance System',
+              domain: 'IoT & Hardware Integration',
+              summary:
+                'Designed and implemented an automated attendance tracking system using ESP32 and RFID modules, improving logging accuracy and eliminating manual entry.'
+            },
+            {
+              id: 'proj-3',
+              title: 'Fleet Management Real-Time Vehicle Monitoring System',
+              domain: 'IoT & Web Development',
+              summary:
+                'Engineered a full-stack web application using Python and frontend web technologies to visualize live vehicle telemetry and operational status.'
+            }
+          ],
+          experience: [
+            {
+              id: 'exp-1',
+              period: 'Dec 2025 — Jan 2026',
+              role: 'IoT Intern',
+              company: 'Zillion Link Private Limited',
+              location: 'Pune, Maharashtra',
+              summary:
+                'Developed MB-Sense, an early motor bearing fault detection system using an ESP32 microcontroller and ADXL345 accelerometer. Implemented Fast Fourier Transform (FFT) signal analysis to monitor real-time vibration frequencies and identify mechanical bearing anomalies.'
+            },
+            {
+              id: 'exp-2',
+              period: 'Jun 2023 — Jul 2023',
+              role: 'Web Development Intern',
+              company: 'Imprenable Automation',
+              location: 'Pune, Maharashtra',
+              summary:
+                'Developed a web-based Fleet Management System for real-time vehicle tracking and fleet status monitoring. Built data visualization dashboards and backend tracking workflows using Python and web technologies.'
+            }
+          ],
+          education: [
+            {
+              id: 'edu-1',
+              period: '2024 — 2027',
+              degree: 'B.E. in Electronics and Communication Engineering',
+              institution: 'K J College of Engineering and Management Research, Pune (SPPU)',
+              detail: 'CGPA: 8.74'
+            },
+            {
+              id: 'edu-2',
+              period: '2022 — 2024',
+              degree: 'Diploma in Computer Engineering',
+              institution: 'Government Polytechnic, Pune (Autonomous)',
+              detail: 'Percentage: 69.80%'
+            },
+            {
+              id: 'edu-3',
+              period: '2019 — 2021',
+              degree: 'ITI in Electrician',
+              institution: 'Smt. Kamlabai Deshmukh ITI, Akola (NCVT)',
+              detail: 'Percentage: 89.00%'
+            },
+            {
+              id: 'edu-4',
+              period: '2018',
+              degree: 'Secondary School Certificate (10th)',
+              institution: 'Late Jyoti Janolkar Vidyalaya, Akola (State Board)',
+              detail: 'Percentage: 68.80%'
+            }
+          ]
+        };
+
+        function clone(obj) {
+          return JSON.parse(JSON.stringify(obj));
+        }
+
+        function loadProfile() {
+          try {
+            var raw = localStorage.getItem(STORAGE_KEY);
+            if (!raw) return clone(DEFAULT_PROFILE);
+            var parsed = JSON.parse(raw);
+            var merged = Object.assign(clone(DEFAULT_PROFILE), parsed);
+            if (!Array.isArray(parsed.aboutParagraphs) || !parsed.aboutParagraphs.length) {
+              merged.aboutParagraphs = clone(DEFAULT_PROFILE.aboutParagraphs);
+            }
+            if (!Array.isArray(parsed.certifications) || !parsed.certifications.length) {
+              merged.certifications = clone(DEFAULT_PROFILE.certifications);
+            }
+            if (!Array.isArray(parsed.capabilities) || !parsed.capabilities.length) {
+              merged.capabilities = clone(DEFAULT_PROFILE.capabilities);
+            }
+            if (!Array.isArray(parsed.projects) || !parsed.projects.length) {
+              merged.projects = clone(DEFAULT_PROFILE.projects);
+            }
+            if (!Array.isArray(parsed.experience) || !parsed.experience.length) {
+              merged.experience = clone(DEFAULT_PROFILE.experience);
+            }
+            if (!Array.isArray(parsed.education) || !parsed.education.length) {
+              merged.education = clone(DEFAULT_PROFILE.education);
+            }
+            if (!merged.portraitUrl || merged.portraitUrl === PREVIOUS_PORTRAIT) {
+              merged.portraitUrl = DEFAULT_PROFILE.portraitUrl;
+            }
+            return merged;
+          } catch (e) {
+            return clone(DEFAULT_PROFILE);
+          }
+        }
+
+        function saveProfile(data) {
+          try {
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+          } catch (e) {
+            // Ignore quota/private mode errors.
+          }
+        }
+
+        function el(tag, className, text) {
+          var node = document.createElement(tag);
+          if (className) node.className = className;
+          if (text !== undefined && text !== null) node.textContent = text;
+          return node;
+        }
+
+        function assetCandidates(path) {
+          var clean = String(path || '').trim().replace(/^\.?\//, '');
+          if (/^https?:\/\//i.test(path)) return [path];
+          var list = ['./' + clean, '/' + clean];
+          if (clean.indexOf('assets/') === 0) {
+            list.push('./public/' + clean);
+          }
+          if (clean.indexOf('src/assets/') === 0) {
+            list.push('./' + clean);
+          }
+          return Array.from(new Set(list));
+        }
+
+        function applyResilientImage(container, imgId, path, alt, fallbackTitle, fallbackSub) {
+          container.innerHTML = '';
+          var img = document.createElement('img');
+          img.id = imgId;
+          img.alt = alt;
+          img.referrerPolicy = 'no-referrer';
+          var candidates = assetCandidates(path);
+          var idx = 0;
+
+          img.onerror = function () {
+            idx += 1;
+            if (idx < candidates.length) {
+              img.src = candidates[idx];
+            } else {
+              container.innerHTML = '';
+              var fb = el('div', 'img-fallback');
+              fb.setAttribute('role', 'img');
+              fb.setAttribute('aria-label', alt);
+              fb.appendChild(el('p', 'img-fallback-title', fallbackTitle));
+              fb.appendChild(el('p', 'img-fallback-sub', fallbackSub));
+              container.appendChild(fb);
+            }
+          };
+
+          img.src = candidates[0] || '';
+          container.appendChild(img);
+        }
+
+        var state = {
+          profile: loadProfile(),
+          filter: 'All',
+          downloading: false,
+          drawerTab: 'identity',
+          draft: null
+        };
+
+        function isPdfBuffer(buffer) {
+          if (!buffer || buffer.byteLength < 64) return false;
+          var head = new Uint8Array(buffer, 0, PDF_MAGIC.length);
+          for (var i = 0; i < PDF_MAGIC.length; i++) {
+            if (head[i] !== PDF_MAGIC[i]) return false;
+          }
+          return true;
+        }
+
+        function setDownloading(flag) {
+          state.downloading = flag;
+          var heroBtn = document.getElementById('hero-resume-btn');
+          var heroLbl = document.getElementById('hero-resume-label');
+          var socialBtn = document.getElementById('social-resume-btn');
+          if (heroBtn) heroBtn.disabled = flag;
+          if (heroLbl) heroLbl.textContent = flag ? 'Preparing PDF…' : 'Download Resume';
+          if (socialBtn) {
+            socialBtn.disabled = flag;
+            socialBtn.textContent = flag ? 'Preparing PDF…' : 'Resume PDF ↗';
+          }
+        }
+
+        async function handleDownloadResume() {
+          if (state.downloading) return;
+          setDownloading(true);
+          var errBox = document.getElementById('resume-error-box');
+          var errText = document.getElementById('resume-error-text');
+          errBox.hidden = true;
+
+          var candidates = assetCandidates(state.profile.resumeUrl);
+          var sawInvalid = false;
+          var safeName =
+            state.profile.name.trim().replace(/[^a-zA-Z0-9]+/g, '_').replace(/^_|_$/g, '') ||
+            'Resume';
+
+          for (var i = 0; i < candidates.length; i++) {
+            try {
+              var res = await fetch(candidates[i], { cache: 'no-store' });
+              if (!res.ok) continue;
+              var buf = await res.arrayBuffer();
+              if (!isPdfBuffer(buf)) {
+                sawInvalid = true;
+                continue;
+              }
+              var blob = new Blob([buf], { type: 'application/pdf' });
+              var blobUrl = URL.createObjectURL(blob);
+              var a = document.createElement('a');
+              a.href = blobUrl;
+              a.download = safeName + '_Resume.pdf';
+              a.rel = 'noopener';
+              document.body.appendChild(a);
+              a.click();
+              document.body.removeChild(a);
+              setTimeout(function () {
+                URL.revokeObjectURL(blobUrl);
+              }, 30000);
+              setDownloading(false);
+              return;
+            } catch (e) {
+              // Try next path.
+            }
+          }
+
+          setDownloading(false);
+          errText.textContent = sawInvalid
+            ? 'The resume file did not return a valid PDF. Use Print / Save as PDF instead.'
+            : 'Could not load the resume PDF file. Use Print / Save as PDF instead.';
+          errBox.hidden = false;
+        }
+
+        function buildMailto() {
+          var name = document.getElementById('sender-name').value.trim();
+          var email = document.getElementById('sender-email').value.trim();
+          var msg = document.getElementById('sender-message').value.trim();
+          var subject = encodeURIComponent('Inquiry from ' + (name || 'Website Visitor'));
+          var body = encodeURIComponent(
+            msg + '\n\n— ' + name + (email ? ' (' + email + ')' : '')
+          );
+          return 'mailto:' + state.profile.email + '?subject=' + subject + '&body=' + body;
+        }
+
+        function updateMailtoLinks() {
+          var href = buildMailto();
+          var formMail = document.getElementById('form-mailto-link');
+          var altMail = document.getElementById('form-alt-mailto');
+          if (formMail) formMail.href = href;
+          if (altMail) altMail.href = href;
+        }
+
+        function render() {
+          var p = state.profile;
+          document.title = p.name + ' — ' + p.jobTitle;
+
+          document.getElementById('header-brand').textContent = p.name;
+          document.getElementById('hero-role').textContent = p.jobTitle;
+          document.getElementById('hero-location').textContent = p.location;
+          document.getElementById('hero-name').textContent = p.name;
+          document.getElementById('hero-tagline').textContent = p.tagline;
+          document.getElementById('hero-summary').textContent = p.summary;
+
+          applyResilientImage(
+            document.getElementById('portrait-container'),
+            'hero-portrait',
+            p.portraitUrl,
+            'Portrait of ' + p.name + ', ' + p.jobTitle,
+            p.name,
+            'Portrait photograph'
+          );
+
+          // Summary strip
+          var strip = document.getElementById('summary-strip');
+          strip.innerHTML = '';
+          [
+            { label: 'Target Role', value: p.jobTitle },
+            { label: 'Education', value: p.academicStanding },
+            { label: 'Location', value: p.location },
+            { label: 'Availability', value: p.availability }
+          ].forEach(function (item) {
+            var box = el('div');
+            box.appendChild(el('p', 'summary-label', item.label));
+            box.appendChild(el('p', 'summary-value', item.value));
+            strip.appendChild(box);
+          });
+
+          // About
+          document.getElementById('about-heading').textContent = p.aboutHeading;
+          document.getElementById('about-quote').textContent = '“' + p.aboutQuote + '”';
+          document.getElementById('about-languages').textContent = p.languages;
+          document.getElementById('about-certs').textContent = p.certifications.join(' · ');
+
+          var paras = document.getElementById('about-paragraphs');
+          paras.innerHTML = '';
+          p.aboutParagraphs.forEach(function (text) {
+            paras.appendChild(el('p', '', text));
+          });
+
+          applyResilientImage(
+            document.getElementById('workspace-container'),
+            'about-workspace',
+            p.workspaceUrl,
+            'Minimalist desk workspace with natural window light',
+            'Work Environment',
+            'Workspace view'
+          );
+          document.getElementById('workspace-focus').textContent = 'Focus: ' + p.currentFocus;
+          document.getElementById('workspace-location').textContent = 'Based in ' + p.location;
+
+          // Filter tabs
+          var filtersWrap = document.getElementById('skill-filters');
+          filtersWrap.innerHTML = '';
+          FILTERS.forEach(function (opt) {
+            var b = el(
+              'button',
+              'seg-btn' + (state.filter === opt ? ' active' : ''),
+              opt === 'All' ? 'All Skills' : opt
+            );
+            b.type = 'button';
+            b.onclick = function () {
+              state.filter = opt;
+              render();
+            };
+            filtersWrap.appendChild(b);
+          });
+
+          // Capabilities
+          var capWrap = document.getElementById('capabilities-container');
+          capWrap.innerHTML = '';
+          var visibleCaps =
+            state.filter === 'All'
+              ? p.capabilities
+              : p.capabilities.filter(function (c) {
+                  return c.category === state.filter;
+                });
+
+          if (!visibleCaps.length) {
+            capWrap.appendChild(el('div', 'empty-state', 'No technical skill areas match this filter yet.'));
+          } else {
+            var ledger = el('div', 'ledger');
+            visibleCaps.forEach(function (item, i) {
+              var row = el('article', 'ledger-row cap-row');
+              var head = el('div', 'cap-head');
+              head.appendChild(el('span', 'row-num', String(i + 1).padStart(2, '0')));
+              head.appendChild(el('h3', 'row-title', item.title));
+              var body = el('div', 'row-body');
+              body.appendChild(el('p', 'row-desc', item.description));
+              body.appendChild(el('p', 'row-tools', item.tools));
+              row.appendChild(head);
+              row.appendChild(body);
+              ledger.appendChild(row);
+            });
+            capWrap.appendChild(ledger);
+          }
+
+          // Projects
+          var projWrap = document.getElementById('projects-container');
+          projWrap.innerHTML = '';
+          p.projects.forEach(function (proj) {
+            var item = el('article', 'proj-item');
+            var top = el('div', 'proj-top');
+            top.appendChild(el('h4', 'proj-title', proj.title));
+            top.appendChild(el('span', 'proj-domain', proj.domain));
+            item.appendChild(top);
+            item.appendChild(el('p', 'proj-summary', proj.summary));
+            projWrap.appendChild(item);
+          });
+
+          // Experience
+          var expWrap = document.getElementById('experience-container');
+          expWrap.innerHTML = '';
+          p.experience.forEach(function (exp) {
+            var row = el('article', 'ledger-row exp-row');
+            row.appendChild(el('p', 'row-period', exp.period));
+            var body = el('div', 'row-body');
+            body.appendChild(el('h3', 'row-title', exp.role));
+            var meta = el('div', 'row-meta');
+            meta.appendChild(el('span', '', exp.company));
+            var dot = el('span', '', '·');
+            dot.setAttribute('aria-hidden', 'true');
+            meta.appendChild(dot);
+            meta.appendChild(el('span', '', exp.location));
+            body.appendChild(meta);
+            body.appendChild(el('p', 'row-desc', exp.summary));
+            row.appendChild(body);
+            expWrap.appendChild(row);
+          });
+
+          // Education
+          var eduWrap = document.getElementById('education-container');
+          eduWrap.innerHTML = '';
+          p.education.forEach(function (edu) {
+            var item = el('div', 'edu-item');
+            item.appendChild(el('p', 'edu-period', edu.period));
+            item.appendChild(el('p', 'edu-degree', edu.degree));
+            item.appendChild(el('p', 'edu-school', edu.institution));
+            item.appendChild(el('p', 'edu-detail', edu.detail));
+            eduWrap.appendChild(item);
+          });
+
+          // Contact
+          var emailEl = document.getElementById('contact-email');
+          emailEl.textContent = p.email;
+          emailEl.href = 'mailto:' + p.email;
+          document.getElementById('open-mail-link').href = 'mailto:' + p.email;
+
+          var phoneWrap = document.getElementById('contact-phone-wrap');
+          var phoneEl = document.getElementById('contact-phone');
+          if (p.phone) {
+            phoneWrap.hidden = false;
+            phoneEl.textContent = p.phone;
+            phoneEl.href = 'tel:' + p.phone.replace(/\s+/g, '');
+          } else {
+            phoneWrap.hidden = true;
+          }
+
+          var social = document.getElementById('social-row');
+          social.innerHTML = '';
+          if (p.linkedinUrl) {
+            var li = el('a', '', 'LinkedIn ↗');
+            li.href = p.linkedinUrl;
+            li.target = '_blank';
+            li.rel = 'noreferrer';
+            social.appendChild(li);
+          }
+          if (p.githubUrl) {
+            var gh = el('a', '', 'GitHub ↗');
+            gh.href = p.githubUrl;
+            gh.target = '_blank';
+            gh.rel = 'noreferrer';
+            social.appendChild(gh);
+          }
+          if (p.resumeUrl) {
+            var rb = el('button', 'no-print', state.downloading ? 'Preparing PDF…' : 'Resume PDF ↗');
+            rb.type = 'button';
+            rb.id = 'social-resume-btn';
+            rb.disabled = state.downloading;
+            rb.onclick = handleDownloadResume;
+            social.appendChild(rb);
+          }
+
+          updateMailtoLinks();
+
+          // Footer
+          document.getElementById('footer-copy').textContent =
+            '© ' + new Date().getFullYear() + ' ' + p.name + ' · ' + p.jobTitle;
+        }
+
+        // Editor Drawer
+        function makeField(labelText, value, onInput, type, rows) {
+          var wrap = el('div');
+          wrap.appendChild(el('label', 'field-label', labelText));
+          var ctrl;
+          if (type === 'textarea') {
+            ctrl = el('textarea', 'field-textarea');
+            ctrl.rows = rows || 3;
+          } else {
+            ctrl = el('input', 'field-input');
+            ctrl.type = type || 'text';
+          }
+          ctrl.value = value || '';
+          ctrl.oninput = function () {
+            onInput(ctrl.value);
+          };
+          wrap.appendChild(ctrl);
+          return wrap;
+        }
+
+        function makeSelect(labelText, value, options, onChange) {
+          var wrap = el('div');
+          wrap.appendChild(el('label', 'field-label', labelText));
+          var sel = el('select', 'field-select');
+          options.forEach(function (opt) {
+            var o = document.createElement('option');
+            o.value = opt;
+            o.textContent = opt;
+            if (opt === value) o.selected = true;
+            sel.appendChild(o);
+          });
+          sel.onchange = function () {
+            onChange(sel.value);
+          };
+          wrap.appendChild(sel);
+          return wrap;
+        }
+
+        function renderDrawer() {
+          var d = state.draft;
+          var body = document.getElementById('drawer-body');
+          body.innerHTML = '';
+
+          document.querySelectorAll('.drawer-tab').forEach(function (t) {
+            t.classList.toggle('active', t.getAttribute('data-tab') === state.drawerTab);
+          });
+
+          if (state.drawerTab === 'identity') {
+            body.appendChild(makeField('Full Name', d.name, function (v) { d.name = v; }));
+            body.appendChild(makeField('Job Profile / Title', d.jobTitle, function (v) { d.jobTitle = v; }));
+            body.appendChild(makeField('Hero Tagline', d.tagline, function (v) { d.tagline = v; }, 'textarea', 2));
+            body.appendChild(makeField('Professional Summary', d.summary, function (v) { d.summary = v; }, 'textarea', 3));
+
+            var g1 = el('div', 'form-row-2');
+            g1.appendChild(makeField('Location', d.location, function (v) { d.location = v; }));
+            g1.appendChild(makeField('Academic Standing', d.academicStanding, function (v) { d.academicStanding = v; }));
+            g1.appendChild(makeField('Primary Focus', d.currentFocus, function (v) { d.currentFocus = v; }));
+            g1.appendChild(makeField('Seeking', d.availability, function (v) { d.availability = v; }));
+            body.appendChild(g1);
+
+            var cWrap = el('div', 'drawer-item-block');
+            cWrap.appendChild(el('p', 'field-label', 'Contact Details'));
+            var g2 = el('div', 'form-row-2');
+            g2.appendChild(makeField('Email Address', d.email, function (v) { d.email = v; }, 'email'));
+            g2.appendChild(makeField('Phone Number', d.phone, function (v) { d.phone = v; }, 'tel'));
+            g2.appendChild(makeField('LinkedIn URL', d.linkedinUrl, function (v) { d.linkedinUrl = v; }, 'url'));
+            g2.appendChild(makeField('GitHub URL', d.githubUrl, function (v) { d.githubUrl = v; }, 'url'));
+            cWrap.appendChild(g2);
+            cWrap.appendChild(makeField('Languages', d.languages, function (v) { d.languages = v; }));
+            body.appendChild(cWrap);
+          }
+
+          if (state.drawerTab === 'about') {
+            body.appendChild(makeField('About Section Heading', d.aboutHeading, function (v) { d.aboutHeading = v; }));
+            body.appendChild(makeField('Guiding Statement', d.aboutQuote, function (v) { d.aboutQuote = v; }, 'textarea', 3));
+
+            var pHead = el('div', 'drawer-item-head');
+            pHead.appendChild(el('span', 'field-label', 'Biography Paragraphs'));
+            var addP = el('button', 'drawer-add', '+ Add Paragraph');
+            addP.type = 'button';
+            addP.onclick = function () {
+              d.aboutParagraphs.push('');
+              renderDrawer();
+            };
+            pHead.appendChild(addP);
+            body.appendChild(pHead);
+
+            d.aboutParagraphs.forEach(function (para, i) {
+              var box = el('div');
+              var rowH = el('div', 'drawer-item-head');
+              rowH.appendChild(el('span', 'field-label', 'Paragraph ' + (i + 1)));
+              if (d.aboutParagraphs.length > 1) {
+                var rm = el('button', 'drawer-remove', 'Remove');
+                rm.type = 'button';
+                rm.onclick = function () {
+                  d.aboutParagraphs.splice(i, 1);
+                  renderDrawer();
+                };
+                rowH.appendChild(rm);
+              }
+              box.appendChild(rowH);
+              var ta = el('textarea', 'field-textarea');
+              ta.rows = 4;
+              ta.value = para;
+              ta.oninput = function () { d.aboutParagraphs[i] = ta.value; };
+              box.appendChild(ta);
+              body.appendChild(box);
+            });
+
+            var certBlock = el('div', 'drawer-item-block');
+            var cHead = el('div', 'drawer-item-head');
+            cHead.appendChild(el('span', 'field-label', 'Certifications'));
+            var addC = el('button', 'drawer-add', '+ Add Certification');
+            addC.type = 'button';
+            addC.onclick = function () {
+              d.certifications.push('');
+              renderDrawer();
+            };
+            cHead.appendChild(addC);
+            certBlock.appendChild(cHead);
+
+            d.certifications.forEach(function (cert, i) {
+              var r = el('div');
+              r.style.display = 'flex';
+              r.style.gap = '0.5rem';
+              var inp = el('input', 'field-input');
+              inp.type = 'text';
+              inp.value = cert;
+              inp.oninput = function () { d.certifications[i] = inp.value; };
+              r.appendChild(inp);
+              if (d.certifications.length > 1) {
+                var rm = el('button', 'drawer-remove', 'Remove');
+                rm.type = 'button';
+                rm.onclick = function () {
+                  d.certifications.splice(i, 1);
+                  renderDrawer();
+                };
+                r.appendChild(rm);
+              }
+              certBlock.appendChild(r);
+            });
+            body.appendChild(certBlock);
+          }
+
+          if (state.drawerTab === 'capabilities') {
+            var capTop = el('div', 'drawer-item-head');
+            capTop.appendChild(el('span', 'field-label', 'Technical Skills & Focus'));
+            var addCap = el('button', 'drawer-add', '+ Add Area');
+            addCap.type = 'button';
+            addCap.onclick = function () {
+              d.capabilities.push({
+                id: 'cap-' + Date.now(),
+                title: 'New Technical Area',
+                category: 'Embedded & IoT',
+                description: 'Describe your hands-on focus in this area.',
+                tools: 'Skill One · Skill Two'
+              });
+              renderDrawer();
+            };
+            capTop.appendChild(addCap);
+            body.appendChild(capTop);
+
+            d.capabilities.forEach(function (cap, i) {
+              var b = el('div', 'drawer-item-block');
+              var h = el('div', 'drawer-item-head');
+              h.appendChild(el('span', 'row-num', String(i + 1).padStart(2, '0')));
+              if (d.capabilities.length > 1) {
+                var rm = el('button', 'drawer-remove', 'Remove');
+                rm.type = 'button';
+                rm.onclick = function () {
+                  d.capabilities.splice(i, 1);
+                  renderDrawer();
+                };
+                h.appendChild(rm);
+              }
+              b.appendChild(h);
+              var row = el('div', 'form-row-2');
+              row.appendChild(makeField('Title', cap.title, function (v) { cap.title = v; }));
+              row.appendChild(makeSelect('Category', cap.category, CATEGORIES, function (v) { cap.category = v; }));
+              b.appendChild(row);
+              b.appendChild(makeField('Description', cap.description, function (v) { cap.description = v; }, 'textarea', 2));
+              b.appendChild(makeField('Tools & Skills (separated by ·)', cap.tools, function (v) { cap.tools = v; }));
+              body.appendChild(b);
+            });
+
+            var prTop = el('div', 'drawer-item-block');
+            var prH = el('div', 'drawer-item-head');
+            prH.appendChild(el('span', 'field-label', 'Selected Projects'));
+            var addPr = el('button', 'drawer-add', '+ Add Project');
+            addPr.type = 'button';
+            addPr.onclick = function () {
+              d.projects.push({
+                id: 'proj-' + Date.now(),
+                title: 'New Project',
+                domain: 'Embedded Systems & IoT',
+                summary: 'Brief overview of what you built.'
+              });
+              renderDrawer();
+            };
+            prH.appendChild(addPr);
+            prTop.appendChild(prH);
+            body.appendChild(prTop);
+
+            d.projects.forEach(function (proj, i) {
+              var b = el('div', 'drawer-item-block');
+              var h = el('div', 'drawer-item-head');
+              h.appendChild(el('span', 'row-num', 'Project ' + (i + 1)));
+              if (d.projects.length > 1) {
+                var rm = el('button', 'drawer-remove', 'Remove');
+                rm.type = 'button';
+                rm.onclick = function () {
+                  d.projects.splice(i, 1);
+                  renderDrawer();
+                };
+                h.appendChild(rm);
+              }
+              b.appendChild(h);
+              b.appendChild(makeField('Title', proj.title, function (v) { proj.title = v; }));
+              b.appendChild(makeField('Domain', proj.domain, function (v) { proj.domain = v; }));
+              b.appendChild(makeField('Summary', proj.summary, function (v) { proj.summary = v; }, 'textarea', 2));
+              body.appendChild(b);
+            });
+          }
+
+          if (state.drawerTab === 'experience') {
+            var eTop = el('div', 'drawer-item-head');
+            eTop.appendChild(el('span', 'field-label', 'Internships & Experience'));
+            var addE = el('button', 'drawer-add', '+ Add Role');
+            addE.type = 'button';
+            addE.onclick = function () {
+              d.experience.unshift({
+                id: 'exp-' + Date.now(),
+                period: '2026 — Present',
+                role: 'Role Title',
+                company: 'Organization Name',
+                location: 'City, State',
+                summary: 'Key responsibilities and outcomes.'
+              });
+              renderDrawer();
+            };
+            eTop.appendChild(addE);
+            body.appendChild(eTop);
+
+            d.experience.forEach(function (exp, i) {
+              var b = el('div', 'drawer-item-block');
+              var h = el('div', 'drawer-item-head');
+              h.appendChild(el('span', 'row-num', 'Role ' + (i + 1)));
+              if (d.experience.length > 1) {
+                var rm = el('button', 'drawer-remove', 'Remove');
+                rm.type = 'button';
+                rm.onclick = function () {
+                  d.experience.splice(i, 1);
+                  renderDrawer();
+                };
+                h.appendChild(rm);
+              }
+              b.appendChild(h);
+              var row = el('div', 'form-row-2');
+              row.appendChild(makeField('Role Title', exp.role, function (v) { exp.role = v; }));
+              row.appendChild(makeField('Period', exp.period, function (v) { exp.period = v; }));
+              row.appendChild(makeField('Company', exp.company, function (v) { exp.company = v; }));
+              row.appendChild(makeField('Location', exp.location, function (v) { exp.location = v; }));
+              b.appendChild(row);
+              b.appendChild(makeField('Summary', exp.summary, function (v) { exp.summary = v; }, 'textarea', 3));
+              body.appendChild(b);
+            });
+
+            var edTop = el('div', 'drawer-item-block');
+            var edH = el('div', 'drawer-item-head');
+            edH.appendChild(el('span', 'field-label', 'Education'));
+            var addEd = el('button', 'drawer-add', '+ Add Entry');
+            addEd.type = 'button';
+            addEd.onclick = function () {
+              d.education.push({
+                id: 'edu-' + Date.now(),
+                period: 'Year',
+                degree: 'Degree or Qualification',
+                institution: 'Institution Name',
+                detail: 'CGPA or Percentage'
+              });
+              renderDrawer();
+            };
+            edH.appendChild(addEd);
+            edTop.appendChild(edH);
+            body.appendChild(edTop);
+
+            d.education.forEach(function (edu, i) {
+              var b = el('div', 'drawer-item-block');
+              var h = el('div', 'drawer-item-head');
+              h.appendChild(el('span', 'row-num', 'Entry ' + (i + 1)));
+              if (d.education.length > 1) {
+                var rm = el('button', 'drawer-remove', 'Remove');
+                rm.type = 'button';
+                rm.onclick = function () {
+                  d.education.splice(i, 1);
+                  renderDrawer();
+                };
+                h.appendChild(rm);
+              }
+              b.appendChild(h);
+              var row = el('div', 'form-row-2');
+              row.appendChild(makeField('Degree / Qualification', edu.degree, function (v) { edu.degree = v; }));
+              row.appendChild(makeField('Period', edu.period, function (v) { edu.period = v; }));
+              b.appendChild(row);
+              b.appendChild(makeField('Institution', edu.institution, function (v) { edu.institution = v; }));
+              b.appendChild(makeField('Score / Details', edu.detail, function (v) { edu.detail = v; }));
+              body.appendChild(b);
+            });
+          }
+        }
+
+        function openDrawer() {
+          state.draft = clone(state.profile);
+          state.drawerTab = 'identity';
+          renderDrawer();
+          document.getElementById('editor-drawer').classList.add('open');
+        }
+
+        function closeDrawer() {
+          document.getElementById('editor-drawer').classList.remove('open');
+        }
+
+        // Event bindings
+        document.getElementById('open-editor-btn').onclick = openDrawer;
+        document.getElementById('footer-edit-btn').onclick = openDrawer;
+        document.getElementById('close-editor-btn').onclick = closeDrawer;
+        document.getElementById('cancel-editor-btn').onclick = closeDrawer;
+        document.getElementById('drawer-overlay').onclick = closeDrawer;
+        document.getElementById('hero-resume-btn').onclick = handleDownloadResume;
+        document.getElementById('print-fallback-btn').onclick = function () {
+          window.print();
+        };
+
+        document.querySelectorAll('.drawer-tab').forEach(function (tab) {
+          tab.onclick = function () {
+            state.drawerTab = tab.getAttribute('data-tab');
+            renderDrawer();
+          };
+        });
+
+        document.getElementById('reset-defaults-btn').onclick = function () {
+          try {
+            localStorage.removeItem(STORAGE_KEY);
+          } catch (e) {}
+          state.profile = clone(DEFAULT_PROFILE);
+          render();
+          closeDrawer();
+        };
+
+        document.getElementById('editor-form').onsubmit = function (e) {
+          e.preventDefault();
+          var d = state.draft;
+          d.name = (d.name || '').trim() || state.profile.name;
+          d.jobTitle = (d.jobTitle || '').trim() || state.profile.jobTitle;
+          var cleanParas = d.aboutParagraphs.map(function (s) { return s.trim(); }).filter(Boolean);
+          var cleanCerts = d.certifications.map(function (s) { return s.trim(); }).filter(Boolean);
+          d.aboutParagraphs = cleanParas.length ? cleanParas : state.profile.aboutParagraphs;
+          d.certifications = cleanCerts.length ? cleanCerts : state.profile.certifications;
+          state.profile = d;
+          saveProfile(d);
+          render();
+          closeDrawer();
+        };
+
+        document.getElementById('copy-email-btn').onclick = async function () {
+          var btn = document.getElementById('copy-email-btn');
+          try {
+            await navigator.clipboard.writeText(state.profile.email);
+            btn.textContent = 'Email Copied';
+            setTimeout(function () {
+              btn.textContent = 'Copy Email';
+            }, 2200);
+          } catch (e) {
+            btn.textContent = 'Copy Email';
+          }
+        };
+
+        ['sender-name', 'sender-email', 'sender-message'].forEach(function (id) {
+          document.getElementById(id).oninput = function () {
+            document.getElementById('form-error').hidden = true;
+            document.getElementById('form-success').hidden = true;
+            updateMailtoLinks();
+          };
+        });
+
+        document.getElementById('contact-form').onsubmit = async function (e) {
+          e.preventDefault();
+          var name = document.getElementById('sender-name').value.trim();
+          var email = document.getElementById('sender-email').value.trim();
+          var msg = document.getElementById('sender-message').value.trim();
+          var err = document.getElementById('form-error');
+          var ok = document.getElementById('form-success');
+
+          if (!name || !email || !msg) {
+            ok.hidden = true;
+            err.textContent = 'Please fill in your name, email address, and a brief message.';
+            err.hidden = false;
+            return;
+          }
+
+          var draftText = 'To: ' + state.profile.email + '\nFrom: ' + name + ' <' + email + '>\n\n' + msg;
+          try {
+            await navigator.clipboard.writeText(draftText);
+          } catch (errCopy) {
+            // Mailto remains ready.
+          }
+
+          updateMailtoLinks();
+          err.hidden = true;
+          ok.hidden = false;
+        };
+
+        window.addEventListener('keydown', function (e) {
+          if (e.key === 'Escape') closeDrawer();
+        });
+
+        render();
+      })();
+    </script>
   </body>
 </html>

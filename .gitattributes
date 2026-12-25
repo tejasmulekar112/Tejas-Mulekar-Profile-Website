@@ -1,0 +1,9 @@
+# Ensure binary assets are never altered by line-ending conversion on Windows/GitHub
+*.pdf binary
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.webp binary
+*.ico binary
+*.woff binary
+*.woff2 binary
